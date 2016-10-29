@@ -1,16 +1,16 @@
 = Verifique o preenchimento dos endereços de email e url no arquivo spfbl.conf (/opt/spfbl/spfbl.conf):
 
-hostname=
-http_port=
-admin_email=
-smtp_auth=true
-smtp_starttls=true
-smtp_host=
-smpt_port=
-smtp_user=
-smtp_password=
-recaptcha_key_site=
-recaptcha_key_secret=
+- hostname=
+- http_port=
+- admin_email=
+- smtp_auth=true
+- smtp_starttls=true
+- smtp_host=
+- smpt_port=
+- smtp_user=
+- smtp_password=
+- recaptcha_key_site=
+- recaptcha_key_secret=
 
 = Libere o acesso web via linha de comando (ssh):
 
