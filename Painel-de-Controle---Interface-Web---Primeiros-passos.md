@@ -1,0 +1,41 @@
+= Verifique o preenchimento dos endereços de email e url no arquivo spfbl.conf (/opt/spfbl/spfbl.conf):
+
+hostname=
+http_port=
+admin_email=
+smtp_auth=true
+smtp_starttls=true
+smtp_host=
+smpt_port=
+smtp_user=
+smtp_password=
+recaptcha_key_site=
+recaptcha_key_secret=
+
+= Libere o acesso web via linha de comando (ssh):
+
+~# spfbl client add 127.0.0.1/32 localhost SPFBL admin@domain.tld
+
+= Acesse a interface web pelo navegador:
+
+http://spfbl.domain.tld:port/admin@domain.tld
+
+= Pegue no email seu email registrado o QRCODE
+
+você pode utilizar o FreeOTP no celular ou otpauth em linha de comando
+
+~# sudo apt-get install oauth
+
+= Para gerar a chave em linha de comando:
+
+otpauth xxxxxxxxxxxxxxxx
+
+obs. certifique-se que o horário do seu computador ou celular estão sincronizados com o do servidor
+
+= Você ja tem acesso ao Painel de Controle
+
+Você será capaz de visualizar os 1.000 últimos registros.
+
+= Para efetuar bloqueios ou liberações, clique na linha do registro desejado e em seguida nos botões na parte superior para Permitir ou Liberar o remetente.
+
+Boa sorte!
