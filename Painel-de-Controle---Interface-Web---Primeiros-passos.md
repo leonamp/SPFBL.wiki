@@ -16,6 +16,8 @@
 
 ~# spfbl client add 127.0.0.1/32 localhost SPFBL admin@domain.tld
 
+~# spfbl user add admin@domain.tld admin
+
 = Acesse a interface web pelo navegador:
 
 http://spfbl.domain.tld:port/admin@domain.tld
