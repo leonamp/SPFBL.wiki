@@ -2,14 +2,20 @@ Após toda a instalação do SPFBL e preenchimento de TODOS os campos do spfbl.c
 
 habilite o server com o comando:
 
+
 ~# spfbl dnsbl add dnsbl.domain.tld "blocked using dnsbl.domain.tld"
 
-atenção agora, no DNS do dominio, você deve inserir os valores:
+
+atenção agora, no **DNS do Domínio**, você deve inserir os valores:
 
 $OROGIN domain.tld.
+
 host      A      ip-do-host
+
 dnsbl     NS     host.domain.tld.
+
 dnsbl     CNAME  host.domain.tld.
+
 
 obs. troque "ip-do-host" pelo ip de onde esta rodando o serviço do SPFBL.
 
