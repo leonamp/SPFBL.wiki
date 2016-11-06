@@ -1,4 +1,5 @@
-= Verifique o preenchimento dos endereços de email e url no arquivo spfbl.conf (/opt/spfbl/spfbl.conf):
+= Verifique o preenchimento dos endereços de email e url no arquivo spfbl.conf 
+(/opt/spfbl/spfbl.conf):
 
 - hostname=
 - http_port=
@@ -14,13 +15,23 @@
 
 = Libere o acesso web via linha de comando (ssh):
 
-~# spfbl client add 127.0.0.1/32 localhost SPFBL admin@domain.tld
+~# spfbl client add 127.0.0.1/32 localhost SPFBL admin@example.com
 
-~# spfbl user add admin@domain.tld admin
+~# spfbl user add admin@example.com admin
 
 = Acesse a interface web pelo navegador:
 
-http://spfbl.domain.tld:port/admin@domain.tld
+http://spfbl.example.com:port/admin@example.com
+
+à partir da v2.4.2-TESTING é possivel acompanhar no Painel de Controle POR DOMINIO:
+
+crie um usuario postmaster@ para cada um deles
+
+~# spfbl user add postmaster@example.org postmaster
+
+= o acesso ao Painel de Controle segue a mesma variável:
+
+http://spfbl.example.com:port/postmaster@example.org
 
 = Pegue no email seu email registrado o QRCODE
 
