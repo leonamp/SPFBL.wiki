@@ -49,6 +49,6 @@ obs. certifique-se que o horário do seu computador ou celular estão sincroniza
 
 Você será capaz de visualizar os 1.000 últimos registros.
 
-= Para efetuar bloqueios ou liberações, clique na linha do registro desejado e em seguida nos botões na parte superior para Permitir ou Liberar o remetente.
+= Para efetuar bloqueios ou liberações, clique na linha do registro desejado e em seguida nos botões na parte superior para Permitir ou Bloquear o remetente.
 
 Boa sorte!
