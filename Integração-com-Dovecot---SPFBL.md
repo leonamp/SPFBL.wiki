@@ -30,7 +30,6 @@ mail_plugins = $mail_plugins antispam
 
 /usr/bin/spfbl-learn-pipe.sh
 
-
 #!/bin/bash
 
 pid=$$
@@ -46,7 +45,6 @@ cat > /tmp/sendmail-msg-${pid}.txt
 
 /usr/local/bin/spfbl.sh "$@" /tmp/sendmail-msg-${pid}.txt
 
-
 echo "$(date) $$-end rc=$?"
 } >/tmp/antispam.${pid}.log 2>&1
 
@@ -60,12 +58,10 @@ true
 exit 0
 
 
-
 Criar arquivo de log
 
 touch /var/log/spfbl-learn-pipe.log
 
 chown usuarioquerodaodovecot.usuarioquerodaodovecot /var/log/spfbl-learn-pipe.log
-
 
 Agora basta mover msgs para a pasta spam que automaticamente será efetuada a denuncia.  Se mover da pasta spam para caixa de entrada faz o inverso.
