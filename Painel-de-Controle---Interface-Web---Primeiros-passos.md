@@ -23,9 +23,9 @@
 
 http://spfbl.example.com:port/admin@example.com
 
-à partir da v2.4.2-TESTING é possivel acompanhar no Painel de Controle POR DOMINIO:
+= À partir da v2.4.2-TESTING é possivel acompanhar no Painel de Controle POR DOMINIO
 
-crie um usuario postmaster@ para cada um deles
+crie um usuario postmaster@* para CADA UM dos domínios:
 
 ~# spfbl user add postmaster@example.org postmaster
 
@@ -35,19 +35,19 @@ http://spfbl.example.com:port/postmaster@example.org
 
 = Pegue no email seu email registrado o QRCODE
 
-você pode utilizar o FreeOTP no celular ou otpauth em linha de comando
+você pode utilizar o FreeOTP no celular ou OATH Toolkit em linha de comando
 
-~# sudo apt-get install oauth
+~# sudo apt-get install oathtool libpam-oath
 
 = Para gerar a chave em linha de comando:
 
-otpauth xxxxxxxxxxxxxxxx
+oathtool -d 6 xxxxxxxxxxxxxxxx
 
 obs. certifique-se que o horário do seu computador ou celular estão sincronizados com o do servidor
 
 = Você ja tem acesso ao Painel de Controle
 
-Você será capaz de visualizar os 1.000 últimos registros.
+Serão listados os 1.000 últimos registros do pool ou domínio, dependendo do usuário que foi logado no sistema.
 
 = Para efetuar bloqueios ou liberações, clique na linha do registro desejado e em seguida nos botões na parte superior para Permitir ou Bloquear o remetente.
 
