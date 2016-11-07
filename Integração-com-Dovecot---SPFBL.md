@@ -30,17 +30,17 @@ mail_plugins = $mail_plugins antispam
 
 /usr/bin/spfbl-learn-pipe.sh
 
-#!/bin/bash
+/bin/bash
 
 pid=$$
 
-# remove the # from next line to background learner
-#(
+remove the # from next line to background learner
+(
 {
 echo "$(date) ${pid}-start ($*) /tmp/sendmail-msg-$$.txt"
-# set -x
-# id -a
-# env
+set -x
+id -a
+env
 cat > /tmp/sendmail-msg-${pid}.txt
 
 /usr/local/bin/spfbl.sh "$@" /tmp/sendmail-msg-${pid}.txt
@@ -52,8 +52,8 @@ cat /tmp/antispam.${pid}.log >>/var/log/spfbl-learn-pipe.log
 rm -f /tmp/antispam.${pid}.log /tmp/sendmail-msg-${pid}.txt
 true
 
-# remove the # from next line to background learner
-# ) &
+remove the # from next line to background learner
+) &
 
 exit 0
 
