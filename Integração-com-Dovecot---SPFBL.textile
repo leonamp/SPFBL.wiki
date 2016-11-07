@@ -44,7 +44,7 @@ env
 cat > /tmp/sendmail-msg-${pid}.txt
 
 /usr/local/bin/spfbl.sh "$@" /tmp/sendmail-msg-${pid}.txt
-
+@
 echo "$(date) $$-end rc=$?"
 } >/tmp/antispam.${pid}.log 2>&1
 
@@ -56,7 +56,7 @@ remove the # from next line to background learner
 ) &
 
 exit 0
-
+@
 
 Criar arquivo de log
 
