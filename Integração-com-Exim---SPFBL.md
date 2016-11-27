@@ -173,3 +173,35 @@ maildir_home:
   directory = $home/Maildir${if eq {$h_X-Spam-Flag:}{YES}{/.Junk}{}}
   ...
 ```
+#### À partir da v.2.4.2 adicionar:
+```
+  # Deny if From or Reply-To is blocked in SPFBL.
+  deny
+    condition = ${if def:acl_c_spfblticket {true}{false}}
+    condition = ${if eq {${run{/usr/local/bin/spfbl header \
+                               $acl_c_spfblticket \
+                               'From:${address:$h_From:}' \
+                               'Reply-To:${address:$h_Reply-To:}' \
+                               'Message-ID:$h_Message-ID:' \
+                               'Subject:$h_Subject:' \
+                               'List-Unsubscribe:${tr{$h_List-Unsubscribe:}{\n}{ }}'\
+                          }{$runrc}{$runrc}}}{1}{true}{false}}
+    message = 5.7.1 SPFBL from, reply-to or list-unsubscribe blocked on this server.
+    log_message = SPFBL check blocked.
+```
+Para passar o comando WHITE SENDER na saída, usar essas ACLs no final da seção acl_check_data:
+```
+  # accept otherwise
+  warn
+    authenticated = *
+    condition = ${if eq {$h_In-Reply-To:}{}{false}{true}}
+    log_message = ${run{/usr/local/bin/spfbl white sender "In-Reply-To:$h_In-Reply-To:"}{SPFBL white sender}{SPFBL ERROR: $value}}.
+  warn
+    authenticated = *
+    condition = ${if eq {$h_In-Reply-To:}{}{true}{false}}
+    condition = ${if eq {${address:$h_To:}}{}{false}{true}}
+    log_message = ${run{/usr/local/bin/spfbl white sender "${address:$h_To:}"}{SPFBL white sender}{SPFBL ERROR: $value}}.
+  accept
+    authenticated = *
+```
+Essas ultimas linhas acima fazem o WHITE SENDER para os dois casos: nova mensagem ou resposta de uma mensagem recebida.
