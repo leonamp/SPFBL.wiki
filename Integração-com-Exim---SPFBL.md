@@ -53,6 +53,10 @@ acl_check_rcpt:
     message = 5.7.1 SPFBL permanently blocked.
     log_message = SPFBL check blocked.
     condition = ${if eq {$acl_c_spfreceived}{10}{true}{false}}
+  deny
+    message = 5.1.1 SPFBL the email account that you tried to reach does not exist.
+    log_message = SPFBL check inexistent.
+    condition = ${if eq {$acl_c_spfreceived}{19}{true}{false}}
   discard
     log_message = SPFBL check spamtrap.
     condition = ${if eq {$acl_c_spfreceived}{11}{true}{false}}
