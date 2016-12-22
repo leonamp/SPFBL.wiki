@@ -18,6 +18,16 @@ policy-spfbl  unix  -       n       n       -       -       spawn
 ### Passo 2 -  Edite o arquivo smtpd_recipient_restrictions.cf e adicione a seguinte linha:
 
 Arquivo smtpd_recipient_restrictions.cf
+
+na versão 7x
+edit /opt/zimbra/conf/postfix_recipient_restrictions.cf
+
+na versão 8x
+edit /opt/zimbra/conf/zmconfigd/smtpd_recipient_restrictions.cf
+
+fonte:
+https://wiki.zimbra.com/wiki/Improving_Anti-spam_system
+
 ```
 check_policy_service unix:private/policy-spfbl
 ```
