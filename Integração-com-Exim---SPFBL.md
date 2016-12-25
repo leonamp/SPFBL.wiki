@@ -747,3 +747,8 @@ maildir_home:
   directory = $home/Maildir${if eq {$h_X-Spam-Flag:}{YES}{/.Junk}{}}
   ...
 ```
+
+Se estiver usando a função HOLD do SPFBL, coloque esta linha no crontab para o MTA saber se deve descongelar a mensagem ou remover da fila:
+```
+*/10    * * * *         sudo spfbl holding > /dev/null
+```
