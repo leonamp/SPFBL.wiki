@@ -670,13 +670,13 @@ acl_check_data:
   #
   # See the exim docs and the exim wiki for more suitable examples.
   #
-   warn
-     condition = ${if eq {$acl_c_spfreceived}{20}{true}{false}}
-     spam = Debian-exim:true
-     add_header = X-Spam_score: $spam_score\n\
-               X-Spam_score_int: $spam_score_int\n\
-               X-Spam_bar: $spam_bar\n\
-               X-Spam_report: $spam_report
+  warn
+    condition = ${if eq {$acl_c_spfreceived}{20}{true}{false}}
+    spam = Debian-exim:true
+    add_header = X-Spam_score: $spam_score\n\
+              X-Spam_score_int: $spam_score_int\n\
+              X-Spam_bar: $spam_bar\n\
+              X-Spam_report: $spam_report
 
 
   # This hook allows you to hook in your own ACLs without having to
