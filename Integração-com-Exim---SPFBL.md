@@ -476,24 +476,6 @@ acl_check_rcpt:
     condition = ${if >{$runrc}{6}{yes}{no}}
 
 
-  # Check against DNSBLs which list sender domains, with an option to locally
-  # whitelist certain domains that might be blacklisted.
-  #
-  # Note: If you define CHECK_RCPT_DOMAIN_DNSBLS, you must append
-  # "/$sender_address_domain" after each domain.  For example:
-  # CHECK_RCPT_DOMAIN_DNSBLS = rhsbl.foo.org/$sender_address_domain \
-  #                            : rhsbl.bar.org/$sender_address_domain
-  .ifdef CHECK_RCPT_DOMAIN_DNSBLS
-  warn
-    !senders = ${if exists{CONFDIR/local_domain_dnsbl_whitelist}\
-                    {CONFDIR/local_domain_dnsbl_whitelist}\
-                    {}}
-    dnslists = CHECK_RCPT_DOMAIN_DNSBLS
-    add_header = X-Warning: $sender_address_domain is listed at $dnslist_domain ($dnslist_value: $dnslist_text)
-    log_message = $sender_address_domain is listed at $dnslist_domain ($dnslist_value: $dnslist_text)
-  .endif
-
-
   # This hook allows you to hook in your own ACLs without having to
   # modify this file. If you do it like we suggest, you'll end up with
   # a small performance penalty since there is an additional file being
@@ -688,12 +670,13 @@ acl_check_data:
   #
   # See the exim docs and the exim wiki for more suitable examples.
   #
-  # warn
-  #   spam = Debian-exim:true
-  #   add_header = X-Spam_score: $spam_score\n\
-  #             X-Spam_score_int: $spam_score_int\n\
-  #             X-Spam_bar: $spam_bar\n\
-  #             X-Spam_report: $spam_report
+   warn
+     condition = ${if eq {$acl_c_spfreceived}{20}{true}{false}}
+     spam = Debian-exim:true
+     add_header = X-Spam_score: $spam_score\n\
+               X-Spam_score_int: $spam_score_int\n\
+               X-Spam_bar: $spam_bar\n\
+               X-Spam_report: $spam_report
 
 
   # This hook allows you to hook in your own ACLs without having to
@@ -711,7 +694,6 @@ acl_check_data:
     condition = ${if eq {$h_In-Reply-To:}{}{false}{true}}
     log_message = ${run{/usr/local/bin/spfbl white sender "In-Reply-To:$h_In-Reply-To:"}{SPFBL white sender}{SPFBL ERROR: $value}}.
   warn
-    !hosts = 52.67.29.218
     authenticated = *
     condition = ${if eq {$h_In-Reply-To:}{}{true}{false}}
     condition = ${if eq {${address:$h_To:}}{}{false}{true}}
