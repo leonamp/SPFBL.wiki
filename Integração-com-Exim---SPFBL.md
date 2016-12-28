@@ -333,6 +333,10 @@ acl_check_rcpt:
     log_message = SPFBL check nxdomain.
     condition = ${if eq {$acl_c_spfreceived}{13}{true}{false}}
   deny
+    message = 5.7.1 SPFBL non-existent sender.
+    log_message = SPFBL check nxsender.
+    condition = ${if eq {$acl_c_spfreceived}{21}{true}{false}}
+  deny
     message = 5.7.1 SPFBL invalid sender indentification.
     log_message = SPFBL check invalid.
     condition = ${if eq {$acl_c_spfreceived}{14}{true}{false}}
