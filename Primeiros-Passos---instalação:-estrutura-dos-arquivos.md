@@ -2,13 +2,16 @@
 ```
 /opt
 /opt/spfbl
+/opt/spfbl/backup
 /opt/spfbl/data
 /opt/spfbl/lib
+
 ```
 #### Arquivos:
 ```
 /opt/spfbl/SPFBL.jar
 /opt/spfbl/spfbl.conf
+/opt/spfbl/spfbl.sh
 
 /opt/spfbl/data/server.key
 /opt/spfbl/data/*.set
