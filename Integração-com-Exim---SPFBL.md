@@ -313,6 +313,8 @@ acl_check_rcpt:
   warn
     set acl_c_spfbl = ${run{/usr/local/bin/spfbl query "$sender_host_address" "$sender_address" "$sender_helo_name" "$local_part@$domain"}{ERROR: $value}{$value}}
     set acl_c_spfreceived = $runrc
+  accept
+    condition = ${if eq {$acl_c_spfreceived}{15}{true}{false}}
   warn
     condition = ${if match {$acl_c_spfbl}{^(PASS |SOFTFAIL |NEUTRAL |NONE |FAIL |LISTED |BLOCKED |FLAG |WHITE |HOLD )}{true}{false}}
     set acl_c_spfblticket = ${sg{$acl_c_spfbl}{(PASS |SOFTFAIL |NEUTRAL |NONE |FAIL |LISTED |BLOCKED |FLAG |WHITE |HOLD )}{}}
