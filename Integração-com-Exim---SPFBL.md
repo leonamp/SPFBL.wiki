@@ -320,9 +320,6 @@ acl_check_rcpt:
     set acl_c_spfreceived = $runrc
   accept
     condition = ${if eq {$acl_c_spfreceived}{15}{true}{false}}
-  warn
-    condition = ${if match {$acl_c_spfbl}{^(PASS |SOFTFAIL |NEUTRAL |NONE |FAIL |LISTED |BLOCKED |FLAG |WHITE |HOLD )}{true}{false}}
-    set acl_c_spfblticket = ${sg{$acl_c_spfbl}{(PASS |SOFTFAIL |NEUTRAL |NONE |FAIL |LISTED |BLOCKED |FLAG |WHITE |HOLD )}{}}
   deny
     message = 5.7.1 SPFBL $sender_host_address is not allowed to send mail from $sender_address.
     log_message = SPFBL check failed.
@@ -380,6 +377,9 @@ acl_check_rcpt:
     message = 4.3.1 SPFBL temporarily out of service.
     log_message = SPFBL check timeout.
     condition = ${if eq {$acl_c_spfreceived}{9}{true}{false}}
+  warn
+    condition = ${if match {$acl_c_spfbl}{^(PASS |SOFTFAIL |NEUTRAL |NONE |FAIL |LISTED |BLOCKED |FLAG |WHITE |HOLD )}{true}{false}}
+    set acl_c_spfblticket = ${sg{$acl_c_spfbl}{(PASS |SOFTFAIL |NEUTRAL |NONE |FAIL |LISTED |BLOCKED |FLAG |WHITE |HOLD )}{}}
   warn
     condition = ${if eq {$acl_c_spfreceived}{16}{true}{false}}
     set acl_c_spamflag = true
