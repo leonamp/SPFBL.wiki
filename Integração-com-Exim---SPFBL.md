@@ -308,6 +308,11 @@ acl_check_rcpt:
     add_header = X-Host-Lookup-Failed: Reverse DNS lookup failed for $sender_host_address (${if eq{$host_lookup_failed}{1}{failed}{deferred}})
   .endif
 
+  # Defer if SPFBL ticket is already defined to first recipient.
+  defer
+    condition = ${if def:acl_c_spfblticket {yes}{no}}
+    message = 4.7.1 SPFBL too many recipients in the same connection.
+    log_message = SPFBL too many recipients.
 
   # Use SPFBL to perform SPF check.
   warn
