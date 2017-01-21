@@ -345,19 +345,19 @@ acl_check_rcpt:
     log_message = SPFBL check invalid.
     condition = ${if eq {$acl_c_spfreceived}{14}{true}{false}}
   defer
-    message = 4.7.2 SPFBL LISTED $acl_c_spfblticket
+    message = 4.7.2 SPFBL $acl_c_spfbl
     log_message = SPFBL check listed.
     condition = ${if eq {$acl_c_spfreceived}{8}{true}{false}}
-    condition = ${if match {$acl_c_spfblticket}{^http://}{true}{false}}
+    condition = ${if match {$acl_c_spfbl}{^LISTED http://}{true}{false}}
   defer
     message = 4.7.2 SPFBL temporarily blocked on this server.
     log_message = SPFBL check listed.
     condition = ${if eq {$acl_c_spfreceived}{8}{true}{false}}
   deny
-    message = 5.7.1 SPFBL BLOCKED $acl_c_spfblticket
+    message = 5.7.1 SPFBL $acl_c_spfbl
     log_message = SPFBL check blocked.
     condition = ${if eq {$acl_c_spfreceived}{10}{true}{false}}
-    condition = ${if match {$acl_c_spfblticket}{^http://}{true}{false}}
+    condition = ${if match {$acl_c_spfbl}{^BLOCKED http://}{true}{false}}
   deny
     message = 5.7.1 SPFBL permanently blocked.
     log_message = SPFBL check blocked.
@@ -378,8 +378,8 @@ acl_check_rcpt:
     log_message = SPFBL check timeout.
     condition = ${if eq {$acl_c_spfreceived}{9}{true}{false}}
   warn
-    condition = ${if match {$acl_c_spfbl}{^(PASS |SOFTFAIL |NEUTRAL |NONE |FAIL |LISTED |BLOCKED |FLAG |WHITE |HOLD )}{true}{false}}
-    set acl_c_spfblticket = ${sg{$acl_c_spfbl}{(PASS |SOFTFAIL |NEUTRAL |NONE |FAIL |LISTED |BLOCKED |FLAG |WHITE |HOLD )}{}}
+    condition = ${if match {$acl_c_spfbl}{^(PASS |SOFTFAIL |NEUTRAL |NONE |FAIL |FLAG |WHITE |HOLD )}{true}{false}}
+    set acl_c_spfblticket = ${sg{$acl_c_spfbl}{(PASS |SOFTFAIL |NEUTRAL |NONE |FAIL |FLAG |WHITE |HOLD )}{}}
   warn
     condition = ${if eq {$acl_c_spfreceived}{16}{true}{false}}
     set acl_c_spamflag = true
