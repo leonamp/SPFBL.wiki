@@ -4,8 +4,12 @@ habilite o server com o comando:
 
 
 ~# spfbl dnsbl add dnsbl.domain.tld http://dnsbl.domain.tld
+
  ou
+
 ~# echo "DNSBL ADD dnsbl.domain.tld http://dnsbl.domain.tld" | nc spfbl.domain.tld 9875
+
+
 
 
 
