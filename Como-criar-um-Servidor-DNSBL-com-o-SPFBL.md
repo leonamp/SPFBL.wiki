@@ -3,7 +3,9 @@ Após toda a instalação do SPFBL e preenchimento de TODOS os campos do spfbl.c
 habilite o server com o comando:
 
 
-~# spfbl dnsbl add dnsbl.domain.tld "blocked using dnsbl.domain.tld"
+~# spfbl dnsbl add dnsbl.domain.tld http://dnsbl.domain.tld
+ou
+echo "DNSBL ADD dnsbl.domain.tld http://dnsbl.domain.tld" | nc spfbl.domain.tld 9875
 
 
 
