@@ -1,13 +1,9 @@
-1.
+1) Instale o plugin antispam
 
-instalar plugin antispam 
-
-http://wiki2.dovecot.org/Plugins/Antispam 
+*http://wiki2.dovecot.org/Plugins/Antispam*
 
 
-2.
-
-/etc/dovecot/conf.d/90-plugin.conf 
+2) Edite o arquivo */etc/dovecot/conf.d/90-plugin.conf*
 
 <pre><code>
 plugin {
@@ -24,9 +20,7 @@ plugin {
  }
 </pre>
 
-3.
-
-/etc/dovecot/conf.d/20-imap.conf 
+3) Edite o arquivo */etc/dovecot/conf.d/20-imap.conf*
 
 <pre><code>
 protocol imap { 
@@ -34,9 +28,7 @@ mail_plugins = $mail_plugins antispam
 } 
 </pre>
 
-4.
-
-/usr/bin/spfbl-learn-pipe.sh 
+4) Edite o arquivo */usr/bin/spfbl-learn-pipe.sh*
 
 <pre><code>
 #!/bin/bash 
@@ -67,17 +59,13 @@ true
 exit 0
 </pre>
 
-5.
+5) Crie o arquivo de log e defina os atributos de usuário:
 
-Criar arquivo de log e definir os atributos de usuário:
+<pre>touch /var/log/spfbl-learn-pipe.log</pre>
 
-touch /var/log/spfbl-learn-pipe.log 
-
-chown dovecot:dovecot /var/log/spfbl-learn-pipe.log 
+<pre>chown dovecot:dovecot /var/log/spfbl-learn-pipe.log</pre>
 
 
-6.
+6) Agora basta mover msgs para a pasta spam que automaticamente será efetuada a denuncia.
 
-Agora basta mover msgs para a pasta spam que automaticamente será efetuada a denuncia.
-
-Se mover da pasta spam para caixa de entrada faz o inverso. 
+7) Mover da pasta spam para caixa de entrada faz o inverso. 
