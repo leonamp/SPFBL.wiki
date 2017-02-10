@@ -56,4 +56,13 @@ Serão listados os 1.000 últimos registros do pool ou domínio, dependendo do u
 
 = Para efetuar bloqueios ou liberações, clique na linha do registro desejado e em seguida nos botões na parte superior para Permitir ou Bloquear o remetente.
 
+## Ordem de gerência dos bloqueios
+
+O SPFBL segue uma ordem para definir quem gerencia as listas de bloqueio, podendo ser por domínio ou por MTA, no futuro está previsto a administração individual por usuário.
+
+1. Usuário *postmaster@domain.tld* devidamente cadastrado com o comando "spfbl.sh user add postmaster@domain.tld nome"
+2. O Usuário cadastrado para o MTA com os comandos "spfbl client add 127.0.0.1/32 localhost SPFBL admin@example.com" e "spfbl user add admin@example.com admin"
+
+***ATENÇÃO:*** Uma vez delegado o usuário *postmaster@domain.tld*, todas as mensagens deste domínio passam a ser exclusivamente administrados por *postmaster@domain.tld*, não estando mais disponível para o nível MTA no WEB.
+
 Boa sorte!
