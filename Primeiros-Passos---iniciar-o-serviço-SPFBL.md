@@ -34,7 +34,7 @@ spfbl.sh superblock <line>
 
 ### Como parar o serviço SPFBL
 
-Este este comando pode ser usado para parar o SPFBL:
+Este este comando pode ser usado para interromper o SPFBL:
 ```
 user:~# /etc/init.d/spfbl-init.sh stop
 ```
