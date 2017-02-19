@@ -1,3 +1,9 @@
+### Requisitos mínimos
+
+Máquina Virtual Java 6 com 2GB de memória física.
+
+### Instalação
+
 Para instalar o serviço, basta copiar os arquivos "./dist/SPFBL.jar" e "./run/spfbl.conf" do projeto em "/opt/spfbl/".
 
 Copie também e as pastas "./lib" e "./data/" do projeto em "/opt/spfbl/".
