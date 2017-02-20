@@ -1,6 +1,6 @@
 ### Requisitos mínimos
 
-Qualquer sistema operacional que suporte JVM 6 e que tenha pelo menos 2GB de memória física.
+Qualquer sistema operacional que suporte JVM 6 e que tenha pelo menos 2GB de memória física com 2GB de memória virtual.
 
 ### Instalação
 
