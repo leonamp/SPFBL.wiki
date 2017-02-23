@@ -1,65 +1,5 @@
 Para integrar o SPFBL no Exim, basta utilizar esta configuração completa como modelo:
 ```
-
-######################################################################
-#                       ACL CONFIGURATION                            #
-#         Specifies access control lists for incoming SMTP mail      #
-######################################################################
-begin acl
-
-
-
-### acl/20_exim4-config_local_deny_exceptions
-#################################
-
-# This is used to determine whitelisted senders and hosts.
-# It checks for CONFDIR/host_local_deny_exceptions and
-# CONFDIR/sender_local_deny_exceptions.
-#
-# It is meant to be used from some other acl entry.
-#
-# See exim4-config_files(5) for details.
-#
-# If the files do not exist, the white list never matches, which is
-# the desired behaviour.
-#
-# The old file names CONFDIR/local_host_whitelist and
-# CONFDIR/local_sender_whitelist will continue to be honored for a
-# transition period. Their use is deprecated.
-
-acl_local_deny_exceptions:
-  accept
-    hosts = ${if exists{CONFDIR/host_local_deny_exceptions}\
-                 {CONFDIR/host_local_deny_exceptions}\
-                 {}}
-  accept
-    senders = ${if exists{CONFDIR/sender_local_deny_exceptions}\
-                   {CONFDIR/sender_local_deny_exceptions}\
-                   {}}
-  accept
-    hosts = ${if exists{CONFDIR/local_host_whitelist}\
-                 {CONFDIR/local_host_whitelist}\
-                 {}}
-  accept
-    senders = ${if exists{CONFDIR/local_sender_whitelist}\
-                   {CONFDIR/local_sender_whitelist}\
-                   {}}
-
-  # This hook allows you to hook in your own ACLs without having to
-  # modify this file. If you do it like we suggest, you'll end up with
-  # a small performance penalty since there is an additional file being
-  # accessed. This doesn't happen if you leave the macro unset.
-  .ifdef LOCAL_DENY_EXCEPTIONS_LOCAL_ACL_FILE
-  .include LOCAL_DENY_EXCEPTIONS_LOCAL_ACL_FILE
-  .endif
-  
-  # this is still supported for a transition period and is deprecated.
-  .ifdef WHITELIST_LOCAL_DENY_LOCAL_ACL_FILE
-  .include WHITELIST_LOCAL_DENY_LOCAL_ACL_FILE
-  .endif
-
-
-
 ### acl/30_exim4-config_check_mail
 #################################
 
@@ -82,8 +22,6 @@ acl_check_mail:
     set acl_c_whitelisted = false
     set acl_c_spamflag = false
     set acl_c_freeze = false
-    set acl_c_blacklinked = false
-
 
 
 ### acl/30_exim4-config_check_rcpt
@@ -95,11 +33,13 @@ acl_check_mail:
 #
 acl_check_rcpt:
 
+
   # Accept if the source is local SMTP (i.e. not over TCP/IP). We do this by
   # testing for an empty sending host field.
   accept
     hosts = :
     control = dkim_disable_verify
+
 
   # Do not try to verify DKIM signatures of incoming mail if DC_minimaldns
   # or DISABLE_DKIM_VERIFY are set.
@@ -112,6 +52,7 @@ acl_check_rcpt:
     control = dkim_disable_verify
 .endif
 .endif
+
 
   # The following section of the ACL is concerned with local parts that contain
   # certain non-alphanumeric characters. Dots in unusual places are
@@ -182,21 +123,6 @@ acl_check_rcpt:
   .endif
 
 
-  # Accept mail to postmaster in any local domain, regardless of the source,
-  # and without verifying the sender.
-  #
-  accept
-    .ifndef CHECK_RCPT_POSTMASTER
-    local_parts = postmaster
-    .else
-    local_parts = CHECK_RCPT_POSTMASTER
-    .endif
-    domains = +local_domains : +relay_to_domains : \
-              ${if exists{CONFDIR/hubbed_hosts}\
-                   {partial-lsearch;CONFDIR/hubbed_hosts}\
-              fail}
-
-
   # Deny unless the sender address can be verified.
   #
   # This is disabled by default so that DNSless systems don't break. If
@@ -213,19 +139,6 @@ acl_check_rcpt:
     !acl = acl_local_deny_exceptions
     !verify = sender
   .endif
-
-  # Verify senders listed in local_sender_callout with a callout.
-  #
-  # In smarthost and satellite setups, this causes the callout to be
-  # done to the smarthost. Verification will thus only be reliable if the
-  # smarthost does reject illegal addresses in the SMTP dialog.
-  deny
-    !acl = acl_local_deny_exceptions
-    senders = ${if exists{CONFDIR/local_sender_callout}\
-                         {CONFDIR/local_sender_callout}\
-                   {}}
-    !verify = sender/callout
-
 
   # Accept if the message comes from one of the hosts for which we are an
   # outgoing relay. It is assumed that such hosts are most likely to be MUAs,
@@ -293,6 +206,36 @@ acl_check_rcpt:
     !verify = recipient/callout
 
 
+  # CONFDIR/local_sender_blacklist holds a list of envelope senders that
+  # should have their access denied to the local host. Incoming messages
+  # with one of these senders are rejected at RCPT time.
+  #
+  # The explicit white lists are honored as well as negative items in
+  # the black list. See exim4-config_files(5) for details.
+  deny
+    message = sender envelope address $sender_address is locally blacklisted here. If you think this is wrong, get in touch with postmaster
+    !acl = acl_local_deny_exceptions
+    senders = ${if exists{CONFDIR/local_sender_blacklist}\
+                   {CONFDIR/local_sender_blacklist}\
+                   {}}
+
+
+  # deny bad sites (IP address)
+  # CONFDIR/local_host_blacklist holds a list of host names, IP addresses
+  # and networks (CIDR notation)  that should have their access denied to
+  # The local host. Messages coming in from a listed host will have all
+  # RCPT statements rejected.
+  #
+  # The explicit white lists are honored as well as negative items in
+  # the black list. See exim4-config_files(5) for details.
+  deny
+    message = sender IP address $sender_host_address is locally blacklisted here. If you think this is wrong, get in touch with postmaster
+    !acl = acl_local_deny_exceptions
+    hosts = ${if exists{CONFDIR/local_host_blacklist}\
+                 {CONFDIR/local_host_blacklist}\
+                 {}}
+
+
   # Warn if the sender host does not have valid reverse DNS.
   # 
   # If your system can do DNS lookups without delay or cost, you might want
@@ -308,15 +251,17 @@ acl_check_rcpt:
     add_header = X-Host-Lookup-Failed: Reverse DNS lookup failed for $sender_host_address (${if eq{$host_lookup_failed}{1}{failed}{deferred}})
   .endif
 
-  # Defer if SPFBL ticket is already defined to first recipient.
+
+  # Defer multiple recipients if message is frozen.
   defer
-    condition = ${if def:acl_c_spfblticket {yes}{no}}
+    condition = $acl_c_freeze
     message = 4.7.1 SPFBL too many recipients in the same connection.
     log_message = SPFBL too many recipients.
 
+
   # Use SPFBL to perform SPF check.
   warn
-    set acl_c_spfbl = ${run{/usr/local/bin/spfbl query "$sender_host_address" "$sender_address" "$sender_helo_name" "$local_part@$domain"}{ERROR: $value}{$value}}
+    set acl_c_spfbl = ${run{/usr/local/bin/spfbl query '$sender_host_address' '$sender_address' '$sender_helo_name' '$local_part@$domain'}{ERROR: $value}{$value}}
     set acl_c_spfreceived = $runrc
   accept
     condition = ${if eq {$acl_c_spfreceived}{15}{true}{false}}
@@ -398,38 +343,24 @@ acl_check_rcpt:
   warn
     condition = ${if eq {$acl_c_spfreceived}{17}{true}{false}}
     set acl_c_whitelisted = true
+  warn
+    set acl_c_spfblticketmap = $acl_c_spfblticketmap $local_part@$domain="$acl_c_spfbl"
 
 
-  # CONFDIR/local_sender_blacklist holds a list of envelope senders that
-  # should have their access denied to the local host. Incoming messages
-  # with one of these senders are rejected at RCPT time.
+  # Accept mail to postmaster in any local domain, regardless of the source,
+  # and without verifying the sender.
   #
-  # The explicit white lists are honored as well as negative items in
-  # the black list. See exim4-config_files(5) for details.
-  deny
+  accept
     condition = ${if eq {$acl_c_spfreceived}{20}{true}{false}}
-    message = sender envelope address $sender_address is locally blacklisted here. If you think this is wrong, get in touch with postmaster
-    !acl = acl_local_deny_exceptions
-    senders = ${if exists{CONFDIR/local_sender_blacklist}\
-                   {CONFDIR/local_sender_blacklist}\
-                   {}}
-
-
-  # deny bad sites (IP address)
-  # CONFDIR/local_host_blacklist holds a list of host names, IP addresses
-  # and networks (CIDR notation)  that should have their access denied to
-  # The local host. Messages coming in from a listed host will have all
-  # RCPT statements rejected.
-  #
-  # The explicit white lists are honored as well as negative items in
-  # the black list. See exim4-config_files(5) for details.
-  deny
-    condition = ${if eq {$acl_c_spfreceived}{20}{true}{false}}
-    message = sender IP address $sender_host_address is locally blacklisted here. If you think this is wrong, get in touch with postmaster
-    !acl = acl_local_deny_exceptions
-    hosts = ${if exists{CONFDIR/local_host_blacklist}\
-                 {CONFDIR/local_host_blacklist}\
-                 {}}
+    .ifndef CHECK_RCPT_POSTMASTER
+    local_parts = postmaster
+    .else
+    local_parts = CHECK_RCPT_POSTMASTER
+    .endif
+    domains = +local_domains : +relay_to_domains : \
+              ${if exists{CONFDIR/hubbed_hosts}\
+                   {partial-lsearch;CONFDIR/hubbed_hosts}\
+              fail}
 
 
   # Check against classic DNS "black" lists (DNSBLs) which list
@@ -487,6 +418,24 @@ acl_check_rcpt:
     condition = ${if >{$runrc}{6}{yes}{no}}
 
 
+  # Check against DNSBLs which list sender domains, with an option to locally
+  # whitelist certain domains that might be blacklisted.
+  #
+  # Note: If you define CHECK_RCPT_DOMAIN_DNSBLS, you must append
+  # "/$sender_address_domain" after each domain.  For example:
+  # CHECK_RCPT_DOMAIN_DNSBLS = rhsbl.foo.org/$sender_address_domain \
+  #                            : rhsbl.bar.org/$sender_address_domain
+  .ifdef CHECK_RCPT_DOMAIN_DNSBLS
+  warn
+    !senders = ${if exists{CONFDIR/local_domain_dnsbl_whitelist}\
+                    {CONFDIR/local_domain_dnsbl_whitelist}\
+                    {}}
+    dnslists = CHECK_RCPT_DOMAIN_DNSBLS
+    add_header = X-Warning: $sender_address_domain is listed at $dnslist_domain ($dnslist_value: $dnslist_text)
+    log_message = $sender_address_domain is listed at $dnslist_domain ($dnslist_value: $dnslist_text)
+  .endif
+
+
   # This hook allows you to hook in your own ACLs without having to
   # modify this file. If you do it like we suggest, you'll end up with
   # a small performance penalty since there is an additional file being
@@ -521,9 +470,7 @@ acl_check_rcpt:
   # configured, so we accept it unconditionally.
 
   accept
-  
-  
-  
+
 ### acl/35_exim4-config_check_mime
 #################################
 
@@ -532,7 +479,6 @@ acl_check_rcpt:
 # accepted or denied.
 #
 acl_check_mime:
-
 
   # Accept if SPFBL ticket in undefined
   accept
@@ -580,17 +526,54 @@ acl_check_mime:
     condition = $acl_c_whitelisted
 
 
+  # Check NFe XML
+  warn
+    log_message = SPFBL NFe found
+    condition = ${if match {$mime_filename}{\\.xml\$}{true}{false}}
+    condition = ${if match {${run{/usr/bin/xmllint --c14n $mime_decoded_filename}{$value}{}}}{\^<(nfeProc |cteProc |CompNfse)}{true}{false}}
+    condition = ${if eq {${run{/usr/local/bin/spfbl white add $acl_c_spfblticket}{$runrc}{$runrc}}}{0}{true}{false}}
+    set acl_c_whitelisted = true
+    set acl_c_freeze = false
+  accept
+    condition = $acl_c_whitelisted
+
+
   # Check HTML links
   warn
+    set acl_c_mime_decoded_filename = null
+  warn
     condition = ${if eq{$mime_content_type}{text/html}{true}{false}}
+    set acl_c_mime_decoded_filename = $mime_decoded_filename
+  warn
+    condition = ${if eq{$mime_content_type}{application/pdf}{true}{false}}
+    condition = ${if eq {${run{/usr/bin/pdftohtml -i -noframes $mime_decoded_filename $mime_decoded_filename.html}{$runrc}{$runrc}}}{0}{true}{false}}
+    set acl_c_mime_decoded_filename = $mime_decoded_filename.html
+  accept
+    condition = ${if eq{$acl_c_mime_decoded_filename}{null}{true}{false}}
+  warn
     set acl_c_hreflist = ${perl{geturldomainlist}}
     condition = ${if eq {${run{/usr/local/bin/spfbl link $acl_c_spfblticket "$acl_c_hreflist"}{$runrc}{$runrc}}}{1}{true}{false}}
-    set acl_c_blacklinked = true
+  deny
+    condition = ${if eq {$runrc}{1}{true}{false}}
+    condition = ${if match {$value}{^BLOCKED http://}{true}{false}}
+    message = 5.7.1 SPFBL $value
+    log_message = SPFBL check blocklinked.
+  deny
+    condition = ${if eq {$runrc}{1}{true}{false}}
+    message = 5.7.1 SPFBL this message has a blocked link.
+    log_message = SPFBL check blocklinked.
+  warn
+    condition = ${if eq {$runrc}{5}{true}{false}}
+    log_message = SPFBL check blacklinked.
+    set acl_c_freeze = true
+  warn
+    condition = ${if eq {$runrc}{6}{true}{false}}
+    log_message = SPFBL check blacklinked.
+    set acl_c_spamflag = true
 
 
   # accept otherwise
   accept
-
 
 
 ### acl/40_exim4-config_check_data
@@ -601,6 +584,7 @@ acl_check_mime:
 # particular, this is where you can invoke external virus or spam scanners.
 
 acl_check_data:
+
 
   # Deny unless the address list headers are syntactically correct.
   #
@@ -623,6 +607,14 @@ acl_check_data:
   .endif
 
 
+  # Accept messages from same network.
+  warn
+    log_message = SPFBL same network.
+    condition = ${if eq {$acl_c_spfreceived}{15}{true}{false}}
+  accept
+    condition = ${if eq {$acl_c_spfreceived}{15}{true}{false}}
+
+
   # Deny if From or Reply-To is blocked in SPFBL.
   deny
     condition = ${if def:acl_c_spfblticket {true}{false}}
@@ -641,14 +633,6 @@ acl_check_data:
     set acl_c_whitelisted = true
     set acl_c_spamflag = false
     set acl_c_freeze = false
-    set acl_c_blacklinked = false
-
-
-  # Reject if message has blacklisted links.
-  deny
-    condition = $acl_c_blacklinked
-    message = 5.7.1 SPFBL this message was blacklisted links.
-    log_message = SPFBL check blacklinked.
 
 
   # Deny if the message contains malware. Before enabling this check, you
@@ -658,6 +642,7 @@ acl_check_data:
   # exim4-daemon-heavy must be used for this section to work.
   #
   deny
+    condition = ${if eq {$acl_c_spfreceived}{15}{false}{true}}
     condition = ${if < {$message_size}{16m}{true}{false}}
     malware = *
     message = 5.7.1 SPFBL this message was detected as possible malware.
@@ -681,13 +666,12 @@ acl_check_data:
   #
   # See the exim docs and the exim wiki for more suitable examples.
   #
-  warn
-    condition = ${if eq {$acl_c_spfreceived}{20}{true}{false}}
-    spam = Debian-exim:true
-    add_header = X-Spam_score: $spam_score\n\
-              X-Spam_score_int: $spam_score_int\n\
-              X-Spam_bar: $spam_bar\n\
-              X-Spam_report: $spam_report
+  # warn
+  #   spam = Debian-exim:true
+  #   add_header = X-Spam_score: $spam_score\n\
+  #             X-Spam_score_int: $spam_score_int\n\
+  #             X-Spam_bar: $spam_bar\n\
+  #             X-Spam_report: $spam_report
 
 
   # This hook allows you to hook in your own ACLs without having to
@@ -700,15 +684,6 @@ acl_check_data:
 
 
   # accept otherwise
-  warn
-    authenticated = *
-    condition = ${if eq {$h_In-Reply-To:}{}{false}{true}}
-    log_message = ${run{/usr/local/bin/spfbl white sender "In-Reply-To:$h_In-Reply-To:"}{SPFBL white sender}{SPFBL ERROR: $value}}.
-  warn
-    authenticated = *
-    condition = ${if eq {$h_In-Reply-To:}{}{true}{false}}
-    condition = ${if eq {${address:$h_To:}}{}{false}{true}}
-    log_message = ${run{/usr/local/bin/spfbl white sender "${address:$h_To:}"}{SPFBL white sender}{SPFBL ERROR: $value}}.
   accept
     authenticated = *
   accept
@@ -723,6 +698,7 @@ acl_check_data:
     control = freeze/no_tell
   accept
     add_header = X-Spam-Flag: NO
+
 ```
 
 A função "geturldomainlist" pode ser obtida dentro do arquivo "./run/exim.pl" deste projeto.
