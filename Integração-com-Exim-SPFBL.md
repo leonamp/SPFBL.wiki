@@ -733,6 +733,10 @@ Recomendamos a implementação do "clamav-unofficial-sigs" para tornar o Clamav 
 
 <a href="https://github.com/extremeshok/clamav-unofficial-sigs">https://github.com/extremeshok/clamav-unofficial-sigs</a>
 
+O script que procura por arquivos executáveis dentro de arquivos compactados pode ser obtido aqui:
+
+https://github.com/leonamp/SPFBL/blob/master/run/hasblackext
+
 Para converter os anexos de PDF em HTML, para verificação dos links internos do PDF, é necessário utilizar o pdftohtml:
 ```
 apt-get install pdftohtml
