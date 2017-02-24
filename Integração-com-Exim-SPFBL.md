@@ -733,6 +733,16 @@ Recomendamos a implementação do "clamav-unofficial-sigs" para tornar o Clamav 
 
 <a href="https://github.com/extremeshok/clamav-unofficial-sigs">https://github.com/extremeshok/clamav-unofficial-sigs</a>
 
+Para converter os anexos de PDF em HTML, para verificação dos links internos do PDF, é necessário utilizar o pdftohtml:
+```
+apt-get install pdftohtml
+```
+
+Para verificar existência de NFe como anexo, é necessário utilizar o xmllint:
+```
+apt-get install libxml2-utils
+```
+
 Para que o Exim faça o roteamento para a pasta ".Junk" do destinatário, é necessário fazer uma pequena alteração no "directory" do transporte "maildir_home" da seção "transports":
 ```
 begin transports
