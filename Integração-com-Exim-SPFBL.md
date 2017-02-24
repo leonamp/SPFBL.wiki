@@ -703,6 +703,22 @@ acl_check_data:
 
 A função "geturldomainlist" pode ser obtida dentro do arquivo "./run/exim.pl" deste projeto.
 
+Para ativar a verificação do MIME, basta adicionar as seguintes linhas no arquivo /etc/exim4/conf.d/main/02_exim4-config_options:
+```
+# Defines the access control list that is run when an
+# SMTP DATA command is received.
+#
+.ifndef MAIN_ACL_CHECK_MIME
+MAIN_ACL_CHECK_MIME = acl_check_mime
+.endif
+acl_smtp_mime = MAIN_ACL_CHECK_MIME
+```
+
+Para ativar a verificação de antivírus, basta descomentar a seguinte linha do arquivo /etc/exim4/conf.d/main/02_exim4-config_options:
+```
+av_scanner = clamd:/var/run/clamav/clamd.ctl
+```
+
 Recomendamos a implementação do "clamav-unofficial-sigs" para tornar o Clamav mais efetivo:
 
 <a href="https://github.com/extremeshok/clamav-unofficial-sigs">https://github.com/extremeshok/clamav-unofficial-sigs</a>
