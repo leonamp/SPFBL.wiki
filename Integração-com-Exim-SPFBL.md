@@ -714,6 +714,11 @@ cpan HTML::TreeBuilder
 cpan Email::Valid
 ```
 
+Certifique-se de que o arquivo /etc/exim4/conf.d/main/01_exim4-config_listmacrosdefs contenha a seguinte entrada:
+```
+perl_startup = do '/etc/exim4/exim.pl'
+```
+
 Para ativar a verificação do MIME, basta adicionar as seguintes linhas no arquivo /etc/exim4/conf.d/main/02_exim4-config_options:
 ```
 # Defines the access control list that is run when an
