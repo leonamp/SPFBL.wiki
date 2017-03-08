@@ -344,6 +344,7 @@ acl_check_rcpt:
     condition = ${if eq {$acl_c_spfreceived}{17}{true}{false}}
     set acl_c_whitelisted = true
   warn
+    set acl_c_spfblticketset = $acl_c_spfblticket;$acl_c_spfblticketset
     set acl_c_spfblticketmap = $acl_c_spfblticketmap $local_part@$domain="$acl_c_spfbl"
 
 
@@ -495,7 +496,7 @@ acl_check_mime:
     message = 5.7.1 SPFBL the attachment has a HTML redirect command.
     condition = ${if eq{$mime_content_type}{text/html}{true}{false}}
     mime_regex = <meta[^>]+http-equiv *= *"?refresh"?[^>]+>
-    log_message = ${run{/usr/local/bin/spfbl malware $acl_c_spfblticket "$mime_filename"}{SPFBL check redirect}{SPFBL ERROR: $value}}.
+    log_message = ${run{/usr/local/bin/spfbl malware "$acl_c_spfblticketset" "$mime_filename"}{SPFBL check redirect}{SPFBL ERROR: $value}}.
  
 
   # Reject JavaScript redirect
@@ -504,21 +505,21 @@ acl_check_mime:
     condition = ${if eq{$mime_content_type}{text/html}{true}{false}}
     mime_regex = <script[^>]+language *= *"?JavaScript"?[^>]+>
     mime_regex = window\\.location(\\.href *=|\\.replace\\()?
-    log_message = ${run{/usr/local/bin/spfbl malware $acl_c_spfblticket "$mime_filename"}{SPFBL check redirect}{SPFBL ERROR: $value}}.
+    log_message = ${run{/usr/local/bin/spfbl malware "$acl_c_spfblticketset" "$mime_filename"}{SPFBL check redirect}{SPFBL ERROR: $value}}.
  
 
   # Reject known executable file extensions.
   deny
     message = 5.7.1 SPFBL this message was executable attachment.
     condition = ${if match {$mime_filename}{\\.(com|vbs|vbe|bat|pif|scr|prf|lnk|exe|shs|arj|hta|jar|ace|js)\$}{true}{false}}
-    log_message = ${run{/usr/local/bin/spfbl malware $acl_c_spfblticket "$mime_filename"}{SPFBL check executable}{SPFBL ERROR: $value}}.
+    log_message = ${run{/usr/local/bin/spfbl malware "$acl_c_spfblticketset" "$mime_filename"}{SPFBL check executable}{SPFBL ERROR: $value}}.
 
 
   # Reject known executable file extensions inside compressed files.
   deny
     message = 5.7.1 SPFBL this message was executable attachment.
     condition = ${run{/usr/local/bin/hasblackext '$mime_decoded_filename'}{${if eq {$value}{0\n}{false}{true}}}{false}}
-    log_message = ${run{/usr/local/bin/spfbl malware $acl_c_spfblticket "$mime_filename"}{SPFBL check executable}{SPFBL ERROR: $value}}.
+    log_message = ${run{/usr/local/bin/spfbl malware "$acl_c_spfblticketset" "$mime_filename"}{SPFBL check executable}{SPFBL ERROR: $value}}.
  
 
   # Accept if sender is whitelisted in SPFBL
@@ -619,7 +620,7 @@ acl_check_data:
   deny
     condition = ${if def:acl_c_spfblticket {true}{false}}
     condition = ${if eq {${run{/usr/local/bin/spfbl header \
-                               $acl_c_spfblticket \
+                               "$acl_c_spfblticketset" \
                                'From:${address:$h_From:}' \
                                'Reply-To:${address:$h_Reply-To:}' \
                                'Message-ID:$h_Message-ID:' \
@@ -647,7 +648,7 @@ acl_check_data:
     malware = *
     message = 5.7.1 SPFBL this message was detected as possible malware.
     log_message = ${if def:acl_c_spfblticket {${run{/usr/local/bin/spfbl malware \
-                                                     $acl_c_spfblticket \
+                                                     "$acl_c_spfblticketset" \
                                                      "$malware_name"\
                    }{SPFBL check malware}{SPFBL ERROR: $value}}}{malware}}.
 
