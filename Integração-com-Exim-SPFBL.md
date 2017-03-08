@@ -706,12 +706,12 @@ A função "geturldomainlist" pode ser obtida dentro do arquivo "./run/exim.pl" 
 https://github.com/leonamp/SPFBL/blob/master/run/exim.pl
 
 Basta copiar este arquivo na pasta /etc/exim/ e instalar o Perl e todas as dependências deste script:
-
-http://search.cpan.org/~ether/URI-1.71/lib/URI.pm
-
-http://search.cpan.org/~cjm/HTML-Tree-5.03/lib/HTML/TreeBuilder.pm
-
-http://search.cpan.org/~rjbs/Email-Valid-1.202/lib/Email/Valid.pm
+```
+apt-get install gcc make
+cpan URI
+cpan HTML::TreeBuilder
+cpan Email::Valid
+```
 
 Para ativar a verificação do MIME, basta adicionar as seguintes linhas no arquivo /etc/exim4/conf.d/main/02_exim4-config_options:
 ```
