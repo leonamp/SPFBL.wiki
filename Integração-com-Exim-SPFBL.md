@@ -607,6 +607,13 @@ acl_check_data:
     !verify = header_sender
   .endif
 
+  # Complain message if sent to abuse account.
+  # Change abuse@spfbl.net to your abuse account.
+  discard
+    condition = ${if eq {${address:$h_To:}}{abuse@spfbl.net}{true}{false}}
+    condition = ${if eq {${address:$h_From:}}{}{false}{true}}
+    condition = ${if eq {$h_In-Reply-To:}{}{false}{true}}
+    condition = ${run{/usr/local/bin/spfbl abuse "In-Reply-To:$h_In-Reply-To:" "From:${address:$h_From:}"}{true}{false}}
 
   # Accept messages from same network.
   warn
