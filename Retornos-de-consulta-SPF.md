@@ -1,32 +1,31 @@
 Nas consultas SPF, o SPFBL retorna os resultados:
 
-BLOCKED - remetente bloqueado
-FAIL - remetente não autorizado
-GREYLIST - entrega atrasada
-INTERRUPTED - timeout em consulta DNS
-INVALID - hostname e remetente são inválidos
-LAN - enviado dentro da mesma rede ou do mesmo domínio
-NEUTRAL - remetente neutro
-NONE - registro SPF inexistente
-PASS - êxito na consulta SPF
-SOFTFAIL - remetente autorizado em ~all ou ?all
-WHITE - remetente em whitelist
+<br> BLOCKED - remetente bloqueado
+<br> FAIL - remetente não autorizado
+<br> GREYLIST - entrega atrasada
+<br> INTERRUPTED - timeout em consulta DNS
+<br> INVALID - hostname e remetente são inválidos
+<br> LAN - enviado dentro da mesma rede ou do mesmo domínio
+<br> NEUTRAL - remetente neutro
+<br> NONE - registro SPF inexistente
+<br> PASS - êxito na consulta SPF
+<br> SOFTFAIL - remetente autorizado em ~all ou ?all
+<br> WHITE - remetente em whitelist
 
+<br> Modo de escrita do SPF consultado:
 
-Modo de escrita do SPF consultado:
+<br> "+"	Pass
+<br> "-"	Fail
+<br> "~"	SoftFail
+<br> "?"	Neutral
 
-"+"	Pass
-"-"	Fail
-"~"	SoftFail
-"?"	Neutral
+<br> Result	 / Explanation	 / Intended action
+<br> Pass	 / The SPF record designates the host to be allowed to send	 / accept
+<br> Fail	 / The SPF record has designated the host as NOT being allowed to send	 / reject
+<br> SoftFail	 / The SPF record has designated the host as NOT being allowed to send but is in transition	 / accept but mark
+<br> Neutral	 / The SPF record specifies explicitly that nothing can be said about validity	 / accept
+<br> None	 / The domain does not have an SPF record or the SPF record does not evaluate to a result	 / accept
+<br> PermError	 / A permanent error has occured (eg. badly formatted SPF record)	 / unspecified
+<br> TempError	 / A transient error has occured	 / accept or reject
 
-Result	Explanation	Intended action
-Pass	The SPF record designates the host to be allowed to send	accept
-Fail	The SPF record has designated the host as NOT being allowed to send	reject
-SoftFail	The SPF record has designated the host as NOT being allowed to send but is in transition	accept but mark
-Neutral	The SPF record specifies explicitly that nothing can be said about validity	accept
-None	The domain does not have an SPF record or the SPF record does not evaluate to a result	accept
-PermError	A permanent error has occured (eg. badly formatted SPF record)	unspecified
-TempError	A transient error has occured	accept or reject
-
-fonte: http://www.openspf.org/SPF_Record_Syntax
+<br> fonte: http://www.openspf.org/SPF_Record_Syntax
