@@ -52,7 +52,7 @@ user:~# spfbl.sh analise drop <tag>
 
 ##### Auto analise
 
-Também é possível deixar a ferramenta analisando tudo em BACKGROUND, assim toda vez que uma consulta SPFBL ou DNSBL ocorrer o SPFBL irá colocar o item em analise e adiciona-lo na LISTA com nome "YYYY-MM-DD", para isso ative a ANALISE no arquivo de configuração **/opt/spfbl/spfbl.conf**, ah, não esqueça de liberar a porta 25 TCP aberta para saída.
+Também é possível deixar a ferramenta analisando tudo em BACKGROUND, assim toda vez que uma consulta SPFBL ou DNSBL ocorrer o SPFBL irá colocar o item em analise e adiciona-lo na LISTA com nome "YYYY-MM-DD", para isso ative a ANALISE no arquivo de configuração **/opt/spfbl/spfbl.conf**.
 
 spfbl.conf
 ```
@@ -66,6 +66,8 @@ analise_expires=7
 analise_ip=true
 analise_mx=true
 ```
+
+ah, não esqueça de deixar a porta 25 TCP aberta para saída.
 
 
 ## Como a ferramenta opera?
