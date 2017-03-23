@@ -6,19 +6,19 @@ As opções de bloqueio são:
 * Domínio: apenas a parte que precede o arroba.
 * Remetente: o endereço completo do remetente.
 
-Para visualizar a lista de bloqueios arbitrários:
+##### Para visualizar a lista de bloqueios arbitrários:
 ```
 user:~# spfbl.sh block show
 EMPTY
 ```
 
-Para adicionar um bloqueio arbitrário:
+##### Para adicionar um bloqueio arbitrário:
 ```
 user:~# spfbl.sh block add <remetente>
 ADDED
 ```
 
-Para remover um bloqueio arbitrário:
+##### Para remover um bloqueio arbitrário:
 ```
 user:~# spfbl.sh block drop <remetente>
 DROPED
