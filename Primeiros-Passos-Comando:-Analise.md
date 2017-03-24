@@ -11,11 +11,24 @@ As opções de analise são:
 ```
 user:~# spfbl.sh analise add <remetente>
 ```
+###### Exemplo 1: 
+```
+spfbl.sh analise add @spfbl.net
+```
+###### Exemplo 2: 
+```
+spfbl.sh analise add 192.168.0.0/20
+```
 
 ##### Para visualizar a lista em analise:
 ```
 user:~# spfbl.sh analise show
 ```
+###### Exemplo de saída: 
+```
+212.237.0.0-16 48863 10 16663
+```
+
 A saída do comando será: "**tag espera processando processados**"
 * Tag: Rotulo dado para o processamento
 * Espera: Quantidade de itens aguardando para serem processados
