@@ -510,7 +510,7 @@ acl_check_mime:
 
   # Reject known executable file extensions.
   deny
-    message = 5.7.1 SPFBL this message was executable attachment.
+    message = 5.7.1 SPFBL this message has executable attachment.
     condition = ${if match {$mime_filename}{\\.(com|vbs|vbe|bat|pif|scr|prf|lnk|exe|shs|arj|hta|jar|ace|js)\$}{true}{false}}
     log_message = ${run{/usr/local/bin/spfbl malware "$acl_c_spfblticketset" "$mime_filename"}{SPFBL check executable}{SPFBL ERROR: $value}}.
 
