@@ -517,7 +517,7 @@ acl_check_mime:
 
   # Reject known executable file extensions inside compressed files.
   deny
-    message = 5.7.1 SPFBL this message was executable attachment.
+    message = 5.7.1 SPFBL this message has executable attachment.
     condition = ${run{/usr/local/bin/hasblackext '$mime_decoded_filename'}{${if eq {$value}{0\n}{false}{true}}}{false}}
     log_message = ${run{/usr/local/bin/spfbl malware "$acl_c_spfblticketset" "$mime_filename"}{SPFBL check executable}{SPFBL ERROR: $value}}.
  
