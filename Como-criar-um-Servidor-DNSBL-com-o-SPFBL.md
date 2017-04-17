@@ -20,12 +20,14 @@ Após toda a instalação do SPFBL e preenchimento de TODOS os campos do spfbl.c
 > 
 > dnsbl IN    NS     host.domain.tld.
 
+***Obs.*** Troque "ip-do-host" pelo ip de onde esta rodando o serviço do SPFBL.
+
+
 ### Exemplo:
 > spfbl  IN   A      198.51.100.10
 >
 > dnsbl  IN   NS     spfbl.example.com
 
-***Obs.*** Troque "ip-do-host" pelo ip de onde esta rodando o serviço do SPFBL.
 
 Aguarde a propagação
 
