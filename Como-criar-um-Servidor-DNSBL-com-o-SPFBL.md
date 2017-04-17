@@ -16,12 +16,14 @@ Após toda a instalação do SPFBL e preenchimento de TODOS os campos do spfbl.c
 
 >$ORIGIN domain.tld.
 > 
-> host      A      ip-do-host
+> host  IN    A      ip-do-host
 > 
-> dnsbl     NS     host.domain.tld.
-> 
-> dnsbl     CNAME  host.domain.tld.
+> dnsbl IN    NS     host.domain.tld.
+
+### Exemplo:
+> spfbl  IN   A      198.51.100.10
 >
+> dnsbl  IN   NS     spfbl.example.com
 
 ***Obs.*** Troque "ip-do-host" pelo ip de onde esta rodando o serviço do SPFBL.
 
