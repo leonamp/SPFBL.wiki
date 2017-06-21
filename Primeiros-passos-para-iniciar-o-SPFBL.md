@@ -30,7 +30,7 @@ O serviço necessita da JVM versão 6 instalada, ou superior, para funcionar cor
 
 Nós disponibilizamos aqui uma lista de bloqueios atualizada pela rede SPFBL via P2P para um inicio de instalação:
 
-<https://github.com/leonamp/SPFBL/raw/master/doc/block.txt>
+<https://github.com/leonamp/SPFBL/raw/master/doc/block.zip>
 
 Esta lista de bloqueios pode ser usada por conta e risco do novo administrador do serviço SPFBL, sendo que este administrdaor deve inserir a lista no SPFBL através de script próprio, onde cada linha do arquivo deve rodar este comando:
 
