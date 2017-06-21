@@ -6,7 +6,7 @@ Qualquer sistema operacional que suporte JVM 6 e que tenha pelo menos 2GB de mem
 
 Para instalar o serviço, basta copiar os arquivos "./dist/SPFBL.jar" e "./run/spfbl.conf" do projeto em "/opt/spfbl/".
 
-Copie também e as pastas "./lib" e "./data/" do projeto em "/opt/spfbl/".
+Copie também e as pastas "./lib", "./data/" e "./web/" do projeto em "/opt/spfbl/".
 
 Crie a pasta "/var/log/spfbl", se esta não existir, com permissões de leitura e escrita para o usuário que rodará o serviço.
 
