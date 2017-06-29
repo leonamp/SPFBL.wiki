@@ -57,3 +57,14 @@ Reinicie o cron após a alteração do crontab:
 ```
 user:~# /etc/init.d/cron restart
 ```
+
+### Configurar país e idioma
+
+Para fazer com que o SPFBL assuma o país e idioma padrão do Brasil, rode os seguintes códigos:
+```
+user:~# sudo locale-gen pt_BR
+user:~# sudo locale-gen pt_BR.UTF-8
+user:~# sudo dpkg-reconfigure locales
+user:~# sudo update-locale LANG=pt_BR.UTF-8
+```
+Este padrão será assumido para todos os usuários na qual não for possível o SPFBL determinar a localidade pelo TLD.
