@@ -266,27 +266,27 @@ acl_check_rcpt:
   accept
     condition = ${if eq {$acl_c_spfreceived}{15}{true}{false}}
   deny
-    message = 5.7.1 SPFBL $sender_host_address is not allowed to send mail from $sender_address.
+    message = 5.7.1 SPFBL $sender_host_address is not allowed to send mail from $sender_address. See http://spfbl.net/en/feedback
     log_message = SPFBL check failed.
     condition = ${if eq {$acl_c_spfreceived}{3}{true}{false}}
   defer
-    message = 4.7.1 SPFBL transient error occurred when checking SPF record.
+    message = 4.7.1 SPFBL transient error occurred when checking SPF record. See http://spfbl.net/en/feedback
     log_message = SPFBL check error.
     condition = ${if eq {$acl_c_spfreceived}{6}{true}{false}}
   deny
-    message = 4.7.1 SPFBL one or more SPF records from $sender_host_address could not be interpreted.
+    message = 4.7.1 SPFBL one or more SPF records from $sender_host_address could not be interpreted. See http://spfbl.net/en/feedback
     log_message = SPFBL check unknown.
     condition = ${if eq {$acl_c_spfreceived}{7}{true}{false}}
   deny
-    message = 5.7.1 SPFBL sender has non-existent internet domain.
+    message = 5.7.1 SPFBL sender has non-existent internet domain. See http://spfbl.net/en/feedback
     log_message = SPFBL check nxdomain.
     condition = ${if eq {$acl_c_spfreceived}{13}{true}{false}}
   deny
-    message = 5.7.1 SPFBL non-existent sender.
+    message = 5.7.1 SPFBL non-existent sender. See http://spfbl.net/en/feedback
     log_message = SPFBL check nxsender.
     condition = ${if eq {$acl_c_spfreceived}{21}{true}{false}}
   deny
-    message = 5.7.1 SPFBL invalid sender indentification.
+    message = 5.7.1 SPFBL invalid sender indentification. See http://spfbl.net/en/feedback
     log_message = SPFBL check invalid.
     condition = ${if eq {$acl_c_spfreceived}{14}{true}{false}}
   defer
@@ -295,7 +295,7 @@ acl_check_rcpt:
     condition = ${if eq {$acl_c_spfreceived}{8}{true}{false}}
     condition = ${if match {$acl_c_spfbl}{^LISTED http://}{true}{false}}
   defer
-    message = 4.7.2 SPFBL temporarily blocked on this server.
+    message = 4.7.2 SPFBL temporarily blocked on this server. See http://spfbl.net/en/feedback
     log_message = SPFBL check listed.
     condition = ${if eq {$acl_c_spfreceived}{8}{true}{false}}
   deny
@@ -304,22 +304,22 @@ acl_check_rcpt:
     condition = ${if eq {$acl_c_spfreceived}{10}{true}{false}}
     condition = ${if match {$acl_c_spfbl}{^BLOCKED http://}{true}{false}}
   deny
-    message = 5.7.1 SPFBL permanently blocked.
+    message = 5.7.1 SPFBL permanently blocked. See http://spfbl.net/en/feedback
     log_message = SPFBL check blocked.
     condition = ${if eq {$acl_c_spfreceived}{10}{true}{false}}
   deny
-    message = 5.1.1 SPFBL the email account that you tried to reach does not exist.
+    message = 5.1.1 SPFBL the email account that you tried to reach does not exist. See http://spfbl.net/en/feedback
     log_message = SPFBL check inexistent.
     condition = ${if eq {$acl_c_spfreceived}{19}{true}{false}}
   discard
     log_message = SPFBL check spamtrap.
     condition = ${if eq {$acl_c_spfreceived}{11}{true}{false}}
   defer
-    message = 4.7.1 SPFBL greylisted message.
+    message = 4.7.1 SPFBL greylisted message. See http://spfbl.net/en/feedback
     log_message = SPFBL check greylisting.
     condition = ${if eq {$acl_c_spfreceived}{12}{true}{false}}
   defer
-    message = 4.3.1 SPFBL temporarily out of service.
+    message = 4.3.1 SPFBL temporarily out of service. See http://spfbl.net/en/feedback
     log_message = SPFBL check timeout.
     condition = ${if eq {$acl_c_spfreceived}{9}{true}{false}}
   warn
@@ -493,7 +493,7 @@ acl_check_mime:
 
   # Reject HTML redirect
   deny
-    message = 5.7.1 SPFBL the attachment has a HTML redirect command.
+    message = 5.7.1 SPFBL the attachment has a HTML redirect command. See http://spfbl.net/en/feedback
     condition = ${if eq{$mime_content_type}{text/html}{true}{false}}
     mime_regex = <meta[^>]+http-equiv *= *"?refresh"?[^>]+>
     log_message = ${run{/usr/local/bin/spfbl malware "$acl_c_spfblticketset" "$mime_filename"}{SPFBL check redirect}{SPFBL ERROR: $value}}.
@@ -501,7 +501,7 @@ acl_check_mime:
 
   # Reject JavaScript redirect
   deny
-    message = 5.7.1 SPFBL the attachment has a JavaScript redirect command.
+    message = 5.7.1 SPFBL the attachment has a JavaScript redirect command. See http://spfbl.net/en/feedback
     condition = ${if eq{$mime_content_type}{text/html}{true}{false}}
     mime_regex = <script[^>]+language *= *"?JavaScript"?[^>]+>
     mime_regex = window\\.location(\\.href *=|\\.replace\\()?
@@ -510,14 +510,14 @@ acl_check_mime:
 
   # Reject known executable file extensions.
   deny
-    message = 5.7.1 SPFBL this message has executable attachment.
+    message = 5.7.1 SPFBL this message has executable attachment. See http://spfbl.net/en/feedback
     condition = ${if match {$mime_filename}{\\.(com|vbs|vbe|bat|pif|scr|prf|lnk|exe|shs|arj|hta|jar|ace|js)\$}{true}{false}}
     log_message = ${run{/usr/local/bin/spfbl malware "$acl_c_spfblticketset" "$mime_filename"}{SPFBL check executable}{SPFBL ERROR: $value}}.
 
 
   # Reject known executable file extensions inside compressed files.
   deny
-    message = 5.7.1 SPFBL this message has executable attachment.
+    message = 5.7.1 SPFBL this message has executable attachment. See http://spfbl.net/en/feedback
     condition = ${run{/usr/local/bin/hasblackext "$mime_decoded_filename"}{false}{true}}
     log_message = ${run{/usr/local/bin/spfbl malware "$acl_c_spfblticketset" "$mime_filename"}{SPFBL check executable}{SPFBL ERROR: $value}}.
  
@@ -561,7 +561,7 @@ acl_check_mime:
     log_message = SPFBL check blocklinked.
   deny
     condition = ${if eq {$runrc}{1}{true}{false}}
-    message = 5.7.1 SPFBL this message has a blocked link.
+    message = 5.7.1 SPFBL this message has a blocked link. See http://spfbl.net/en/feedback
     log_message = SPFBL check blocklinked.
   warn
     condition = ${if eq {$runrc}{5}{true}{false}}
@@ -634,7 +634,7 @@ acl_check_data:
                                'Subject:$h_Subject:' \
                                'List-Unsubscribe:${tr{$h_List-Unsubscribe:}{\n}{ }}'\
                           }{$runrc}{$runrc}}}{1}{true}{false}}
-    message = 5.7.1 SPFBL from, reply-to or list-unsubscribe blocked on this server.
+    message = 5.7.1 SPFBL from, reply-to or list-unsubscribe blocked on this server. See http://spfbl.net/en/feedback
     log_message = SPFBL check blocked.
   warn
     condition = ${if eq {$runrc}{17}{true}{false}}
@@ -653,7 +653,7 @@ acl_check_data:
     condition = ${if eq {$acl_c_spfreceived}{15}{false}{true}}
     condition = ${if < {$message_size}{16m}{true}{false}}
     malware = *
-    message = 5.7.1 SPFBL this message was detected as possible malware.
+    message = 5.7.1 SPFBL this message was detected as possible malware. See http://spfbl.net/en/feedback
     log_message = ${if def:acl_c_spfblticket {${run{/usr/local/bin/spfbl malware \
                                                      "$acl_c_spfblticketset" \
                                                      "$malware_name"\
