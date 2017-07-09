@@ -636,7 +636,13 @@ acl_check_data:
                           }{$runrc}{$runrc}}}{1}{true}{false}}
     message = 5.7.1 SPFBL from, reply-to or list-unsubscribe blocked on this server. See http://spfbl.net/en/feedback
     log_message = SPFBL check blocked.
+  deny
+    condition = ${if def:acl_c_spfblticketset {true}{false}}
+    condition = ${if eq {$runrc}{5}{true}{false}}
+    message = 5.7.1 SPFBL rejected by suspect content. See http://spfbl.net/en/feedback
+    log_message = SPFBL check reject.
   warn
+    condition = ${if def:acl_c_spfblticketset {true}{false}}
     condition = ${if eq {$runrc}{17}{true}{false}}
     set acl_c_whitelisted = true
     set acl_c_spamflag = false
