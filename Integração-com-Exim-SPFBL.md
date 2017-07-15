@@ -643,6 +643,18 @@ acl_check_data:
     log_message = SPFBL check reject.
   warn
     condition = ${if def:acl_c_spfblticketset {true}{false}}
+    condition = ${if eq {$runrc}{6}{true}{false}}
+    set acl_c_whitelisted = false
+    set acl_c_spamflag = true
+    set acl_c_freeze = false
+  warn
+    condition = ${if def:acl_c_spfblticketset {true}{false}}
+    condition = ${if eq {$runrc}{7}{true}{false}}
+    set acl_c_whitelisted = false
+    set acl_c_spamflag = false
+    set acl_c_freeze = true
+  warn
+    condition = ${if def:acl_c_spfblticketset {true}{false}}
     condition = ${if eq {$runrc}{17}{true}{false}}
     set acl_c_whitelisted = true
     set acl_c_spamflag = false
