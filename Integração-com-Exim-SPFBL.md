@@ -178,7 +178,7 @@ acl_check_rcpt:
   # our local domains, or is in a domain for which we explicitly allow
   # relaying. Any other domain is rejected as being unacceptable for relaying.
   require
-    message = relay not permitted
+    message = ${run{/usr/local/bin/spfbl abuse $sender_host_address}{5.7.1 SPFBL relay not permitted}{relay not permitted}}
     domains = +local_domains : +relay_to_domains : \
               ${if exists{CONFDIR/hubbed_hosts}\
                    {partial-lsearch;CONFDIR/hubbed_hosts}\
