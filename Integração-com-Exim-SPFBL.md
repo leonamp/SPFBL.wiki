@@ -668,14 +668,23 @@ acl_check_data:
   # exim4-daemon-heavy must be used for this section to work.
   #
   deny
-    condition = ${if eq {$acl_c_spfreceived}{15}{false}{true}}
-    condition = ${if < {$message_size}{16m}{true}{false}}
+    condition = ${if def:acl_c_spfblticketset {true}{false}}
+    condition = ${if eq {$acl_c_spfreceived}{15}{$acl_c_malware_check}{true}}
+    condition = ${if < {$message_size}{1m}{true}{false}}
     malware = *
+    condition = ${if eq {${run{/usr/local/bin/spfbl malware \
+                               '$acl_c_spfblticketset' \
+                               '$malware_name'\
+                          }{$runrc}{$runrc}}}{7}{false}{true}}
     message = 5.7.1 SPFBL this message was detected as possible malware. See http://spfbl.net/en/feedback
-    log_message = ${if def:acl_c_spfblticket {${run{/usr/local/bin/spfbl malware \
-                                                     "$acl_c_spfblticketset" \
-                                                     "$malware_name"\
-                   }{SPFBL check malware}{SPFBL ERROR: $value}}}{malware}}.
+    log_message = SPFBL check malware.
+  deny
+    condition = ${if def:acl_c_spfblticketset {false}{true}}
+    condition = ${if eq {$acl_c_spfreceived}{15}{$acl_c_malware_check}{true}}
+    condition = ${if < {$message_size}{1m}{true}{false}}
+    malware = *
+    message = this message was detected as possible malware.
+    log_message = malware.
 
 
   # Add headers to a message if it is judged to be spam. Before enabling this,
