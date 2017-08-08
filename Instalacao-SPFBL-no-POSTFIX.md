@@ -131,7 +131,7 @@
 > apt-get install unzip
 > wget https://github.com/leonamp/SPFBL/raw/master/doc/block.zip
 > unzip block.zip
-
+> 
 > cat block.txt | while read LINHA; do spfbl.sh superblock add "${LINHA}" >/dev/null 2>&1; done
 > ```
 11. Conectando aos outros PEERS
