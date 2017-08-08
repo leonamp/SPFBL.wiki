@@ -37,7 +37,7 @@
 > CREATE DATABASE db_spfbl /*!40101 CHARACTER SET utf8 COLLATE utf8_general_ci */;
 > GRANT ALL PRIVILEGES ON db_spfbl.* TO us_spfbl@localhost IDENTIFIED BY 'pw_spfbl';
 > FLUSH PRIVILEGES;
-
+>
 > mysql -uus_spfbl -ppw_spfbl db_spfbl <SPFBL/run/schema.sql
 > ```
 6. Modificar spfbl.conf
