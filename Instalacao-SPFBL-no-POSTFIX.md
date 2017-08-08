@@ -1,7 +1,7 @@
 1. Instalar GIT
-```
-apt-get install git
-```
+> ```
+> apt-get install git
+> ```
 2. Baixar SPFBL
 ```
    git clone https://github.com/leonamp/SPFBL.git
