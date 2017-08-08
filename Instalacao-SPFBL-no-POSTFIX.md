@@ -238,7 +238,7 @@
 > ```
 > spfbl.sh white add "@>postmaster@exemplo.com.br"
 > spfbl.sh white add "@>abuse@exemplo.com.br"
-
+> 
 > spfbl.sh white add "@uol.com.br"
 > ```
     Entretanto, se o dominio que desejar dar white nao tiver SPF voce precisa
