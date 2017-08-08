@@ -14,20 +14,20 @@
 > ```
 > mkdir /opt/spfbl
 > mkdir /var/log/spfbl
-
+> 
 > cp SPFBL/dist/SPFBL.jar /opt/spfbl
 > cp SPFBL/run/spfbl.conf /opt/spfbl
 > cp -pr SPFBL/lib /opt/spfbl
 > cp -pr SPFBL/data /opt/spfbl
 > cp -pr SPFBL/web /opt/spfbl
->
+> 
 > cp SPFBL/client/spfbl.sh /usr/local/bin
 > chmod a+x /usr/local/bin/spfbl.sh
 >
 > cp SPFBL/run/spfbl-init.sh /etc/init.d
 > chmod a+x /etc/init.d/spfbl-init.sh
 > update-rc.d spfbl-init.sh defaults
-
+> 
 > chown -R spfbl:spfbl /opt/spfbl
 > chown -R spfbl:spfbl /var/log/spfbl
 > ```
