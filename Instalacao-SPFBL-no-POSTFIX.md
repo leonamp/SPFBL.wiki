@@ -20,10 +20,10 @@
 > cp -pr SPFBL/lib /opt/spfbl
 > cp -pr SPFBL/data /opt/spfbl
 > cp -pr SPFBL/web /opt/spfbl
-
+>
 > cp SPFBL/client/spfbl.sh /usr/local/bin
 > chmod a+x /usr/local/bin/spfbl.sh
-
+>
 > cp SPFBL/run/spfbl-init.sh /etc/init.d
 > chmod a+x /etc/init.d/spfbl-init.sh
 > update-rc.d spfbl-init.sh defaults
@@ -43,9 +43,9 @@
 6. Modificar spfbl.conf
 > ```
 > hostname=<FQDN externo do seu servidor SPFBL>
-
+>
 > admin_email=<email do administrador>	
-
+>
 > #necessario para envio de email pelo SPFBL
 > smtp_auth=<true/false>
 > smtp_starttls=<true/false>
@@ -53,14 +53,14 @@
 > smtp_port=<587/25>
 > smtp_user=<sua conta para autenticacao de envio de email>
 > smtp_password=<sua senha para autenticacao de envio de email>
-
+>
 > #usado em algumas mensagens para indicar email de abuse para o usuario
 > abuse_email=<email de abuse do dominio>
-
+>
 > #usada para poder ter reCAPTCHA nas paginas
 > recaptcha_key_site=<>
 > recaptcha_key_secret=<>
-
+>
 > #usado para armazenar os dados em banco MySQL
 > mysql_hostname=<>
 > mysql_port=<>
@@ -72,18 +72,18 @@
    Exemplo
 > ```
 > hostname=antispam.exemplo.com.br
-
+>
 > admin_email=admin@exemplo.com.br
-
+>
 > smtp_auth=true
 > smtp_starttls=true
 > smtp_host=smtp.exemplo.com.br
 > smtp_port=587
 > smtp_user=antispam@exemplo.com.br
 > smtp_password=@suasenhacomplexa
-
+>
 > abuse_email=abuse@exemplo.com.br
-
+>
 > mysql_hostname=localhost
 > mysql_port=3306
 > mysql_schema=db_spfbl
