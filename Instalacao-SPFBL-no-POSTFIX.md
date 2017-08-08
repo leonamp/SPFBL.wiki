@@ -160,12 +160,12 @@
 > ```
 > policy-spfbl unix - n n - - spawn
 >   user=nobody argv=/usr/local/bin/spfblpostfix.pl
-```
+> ```
      d) incluir no main.cf
 > ```
 > smtpd_recipient_restrictions = ...
 >   check_policy_service unix:private/policy-spfbl
-
+>
 > #soft_bounce=yes
 > ```
         Exemplo:
