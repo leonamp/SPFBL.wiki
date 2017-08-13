@@ -339,7 +339,7 @@ acl_check_rcpt:
     add_header = Received-SPFBL: $acl_c_spfbl
   warn
     condition = ${if eq {$acl_c_spfreceived}{20}{false}{true}}
-    set acl_c_spfblticket = ${sg{$acl_c_spfblticket}{http://.+/([0-9a-zA-Z_-]+)\\n}{\$1}}
+    set acl_c_spfblticket = ${sg{$acl_c_spfblticket}{https?://.+/([0-9a-zA-Z_-]+)\\n}{\$1}}
   warn
     condition = ${if eq {$acl_c_spfreceived}{17}{true}{false}}
     set acl_c_whitelisted = true
@@ -556,7 +556,7 @@ acl_check_mime:
     condition = ${if eq {${run{/usr/local/bin/spfbl link $acl_c_spfblticket "$acl_c_hreflist"}{$runrc}{$runrc}}}{1}{true}{false}}
   deny
     condition = ${if eq {$runrc}{1}{true}{false}}
-    condition = ${if match {$value}{^BLOCKED http://}{true}{false}}
+    condition = ${if match {$value}{^BLOCKED https?://}{true}{false}}
     message = 5.7.1 SPFBL $value
     log_message = SPFBL check blocklinked.
   deny
