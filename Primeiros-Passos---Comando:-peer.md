@@ -26,6 +26,7 @@ sub.domain2.tld:9877 <send> <receive> 0 DEAD >100ms UNDEFINED
 
 A variável &lt;send&gt; pode admitir estes valores:
 * NEVER: nunca enviar anúncios para este peer.
+* REPUTATION: enviar somente a tabela de reputação.
 * ALWAYS: sempre enviar anúncios para este peer. 
 * REPASS: repassar imediatamente todos os anúncios aceitos dos demais peers para este peer.
 
@@ -33,7 +34,7 @@ A variável &lt;receive&gt; pode admitir estes valores:
 * ACCEPT: aceitar todos os anúncios deste peer.
 * REJECT: rejeitar todos os anúncios deste peer.
 * DROP: dropar os pacotes deste peer (funcionalidade de firewall não implementada ainda).
-* RETAIN: reter todos os anúncios deste peer para confirmação posterior.
+* REPUTATION: aceitar somente tabela de reputação.
 * REPASS: repassar todos os anúncios deste peer para os demais peers.
 
 Assim que a inclusão estiver completa, o peer adicionado receberá um pacote de apresentação. Este pacote contém o hostname, porta e e-mail de contato do seu peer. No mesmo intante o peer remoto adcionará o seu na lista dele, onde os parâmetros de envio e recebimento estarão fechados por padrão.
