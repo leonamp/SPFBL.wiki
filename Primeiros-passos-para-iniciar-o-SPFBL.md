@@ -68,3 +68,10 @@ user:~# sudo dpkg-reconfigure locales
 user:~# sudo update-locale LANG=pt_BR.UTF-8
 ```
 Este padrão será assumido para todos os usuários na qual não for possível o SPFBL determinar a localidade pelo TLD.
+
+
+### Configurar NTP.br
+
+Para que o TOTP funciona adequadamente, será necesário manter o relógio do serviço sempre sincronizado com o NTP.br. Basta seguir as orientações do NTP.br para atingir esse objetivo:
+
+<https://ntp.br/guia-linux-avancado.php>
