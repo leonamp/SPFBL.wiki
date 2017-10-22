@@ -74,7 +74,7 @@ Este padrão será assumido para todos os usuários na qual não for possível o
 Para alterar o timezone para São Paulo, basta seguir estes passos:
 ```
 user:~# sudo echo "America/Sao_Paulo" > /etc/timezone
-sudo dpkg-reconfigure --frontend noninteractive tzdata
+user:~# sudo dpkg-reconfigure --frontend noninteractive tzdata
 ```
 
 ### Configurar NTP.br
