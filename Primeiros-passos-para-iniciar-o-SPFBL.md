@@ -80,6 +80,6 @@ user:~# dpkg-reconfigure --frontend noninteractive tzdata
 
 ### Configurar NTP.br
 
-Para que o TOTP funciona adequadamente, será necesário manter o relógio do serviço sempre sincronizado com o NTP.br. Basta seguir as orientações do NTP.br para atingir esse objetivo:
+Para que o TOTP funciona adequadamente no Brasil, será necesário manter o relógio do serviço sempre sincronizado com a hora oficial brasileira. Basta seguir as orientações do NTP.br para atingir esse objetivo:
 
 <https://ntp.br/guia-linux-avancado.php>
