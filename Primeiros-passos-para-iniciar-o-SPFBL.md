@@ -69,6 +69,13 @@ user:~# sudo update-locale LANG=pt_BR.UTF-8
 ```
 Este padrão será assumido para todos os usuários na qual não for possível o SPFBL determinar a localidade pelo TLD.
 
+### Alterando o timezone
+
+Para alterar o timezone para São Paulo, basta seguir estes passos:
+```
+user:~# sudo echo "America/Sao_Paulo" > /etc/timezone
+sudo dpkg-reconfigure --frontend noninteractive tzdata
+```
 
 ### Configurar NTP.br
 
