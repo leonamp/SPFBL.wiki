@@ -794,10 +794,10 @@ apt-get install gcc make
 cpan URI
 cpan HTML::TreeBuilder
 cpan Email::Valid
-cpan Set::Scalar;
-cpan LWP::UserAgent;
-cpan HTTP::Request;
-cpan Data::Validate::URI;
+cpan Set::Scalar
+cpan LWP::UserAgent
+cpan HTTP::Request
+cpan Data::Validate::URI
 ```
 
 Certifique-se de que o arquivo /etc/exim4/conf.d/main/01_exim4-config_listmacrosdefs contenha a seguinte entrada:
