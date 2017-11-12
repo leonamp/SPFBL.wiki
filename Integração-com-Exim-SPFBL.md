@@ -19,9 +19,13 @@ acl_check_mail:
 
   # Define SPFBL variables
   accept
+    set acl_c_body_check = true
+    set acl_c_malware_check = true
     set acl_c_whitelisted = false
     set acl_c_spamflag = false
     set acl_c_freeze = false
+    set acl_c_reject = false
+    set acl_c_blocklinked = false
 
 
 ### acl/30_exim4-config_check_rcpt
@@ -172,6 +176,7 @@ acl_check_rcpt:
     authenticated = *
     control = submission/sender_retain
     control = dkim_disable_verify
+    hosts = 52.67.29.218 : 108.179.253.185 : 209.85.128.0/17 : 74.125.0.0/16 : 209.85.128.0/17 : 2607::f8b0::::/32 : 2a00::1450::4000::::/37
 
 
   # Insist that any other recipient address that we accept is either in one of
@@ -293,7 +298,7 @@ acl_check_rcpt:
     message = 4.7.2 SPFBL $acl_c_spfbl
     log_message = SPFBL check listed.
     condition = ${if eq {$acl_c_spfreceived}{8}{true}{false}}
-    condition = ${if match {$acl_c_spfbl}{^LISTED http://}{true}{false}}
+    condition = ${if match {$acl_c_spfbl}{^LISTED https?://}{true}{false}}
   defer
     message = 4.7.2 SPFBL temporarily blocked on this server. See http://spfbl.net/en/feedback
     log_message = SPFBL check listed.
@@ -302,13 +307,13 @@ acl_check_rcpt:
     message = 5.7.1 SPFBL $acl_c_spfbl
     log_message = SPFBL check blocked.
     condition = ${if eq {$acl_c_spfreceived}{10}{true}{false}}
-    condition = ${if match {$acl_c_spfbl}{^BLOCKED http://}{true}{false}}
+    condition = ${if match {$acl_c_spfbl}{^BLOCKED https?://}{true}{false}}
   deny
     message = 5.7.1 SPFBL permanently blocked. See http://spfbl.net/en/feedback
     log_message = SPFBL check blocked.
     condition = ${if eq {$acl_c_spfreceived}{10}{true}{false}}
   deny
-    message = 5.1.1 SPFBL the email account that you tried to reach does not exist. See http://spfbl.net/en/feedback
+    message = 5.1.1 SPFBL the account that you tried to reach does not exist. See http://spfbl.net/en/feedback
     log_message = SPFBL check inexistent.
     condition = ${if eq {$acl_c_spfreceived}{19}{true}{false}}
   discard
@@ -336,13 +341,16 @@ acl_check_rcpt:
     log_message = SPFBL out of service.
   warn
     condition = ${if eq {$acl_c_spfreceived}{20}{false}{true}}
-    add_header = Received-SPFBL: $acl_c_spfbl
-  warn
-    condition = ${if eq {$acl_c_spfreceived}{20}{false}{true}}
     set acl_c_spfblticket = ${sg{$acl_c_spfblticket}{https?://.+/([0-9a-zA-Z_-]+)\\n}{\$1}}
   warn
     condition = ${if eq {$acl_c_spfreceived}{17}{true}{false}}
     set acl_c_whitelisted = true
+  warn
+    condition = ${if eq {$acl_c_spfreceived}{17}{true}{false}}
+    domains = ${if exists{CONFDIR/domains_avoid_malware_check}\
+                         {CONFDIR/domains_avoid_malware_check}\
+                         {}}
+    set acl_c_malware_check = false
   warn
     set acl_c_spfblticketset = $acl_c_spfblticket;$acl_c_spfblticketset
     set acl_c_spfblticketmap = $acl_c_spfblticketmap $local_part@$domain="$acl_c_spfbl"
@@ -472,6 +480,7 @@ acl_check_rcpt:
 
   accept
 
+
 ### acl/35_exim4-config_check_mime
 #################################
 
@@ -483,7 +492,7 @@ acl_check_mime:
 
   # Accept if SPFBL ticket in undefined
   accept
-    condition = ${if def:acl_c_spfblticket {no}{yes}}
+    condition = ${if def:acl_c_spfblticketset {no}{yes}}
 
 
   # Decode MIME
@@ -518,51 +527,48 @@ acl_check_mime:
   # Reject known executable file extensions inside compressed files.
   deny
     message = 5.7.1 SPFBL this message has executable attachment. See http://spfbl.net/en/feedback
-    condition = ${run{/usr/local/bin/hasblackext "$mime_decoded_filename"}{false}{true}}
+    condition = ${run{/usr/local/bin/hasblackext2 "$mime_decoded_filename"}{false}{true}}
     log_message = ${run{/usr/local/bin/spfbl malware "$acl_c_spfblticketset" "$mime_filename"}{SPFBL check executable}{SPFBL ERROR: $value}}.
  
-
-  # Accept if sender is whitelisted in SPFBL
-  accept
-    condition = $acl_c_whitelisted
-
 
   # Check NFe XML
   warn
     log_message = SPFBL NFe found
     condition = ${if match {$mime_filename}{\\.xml\$}{true}{false}}
-    condition = ${if match {${run{/usr/bin/xmllint --c14n $mime_decoded_filename}{$value}{}}}{\^<(nfeProc |cteProc |CompNfse)}{true}{false}}
+    condition = ${if match {${run{/usr/bin/xmllint --c14n "$mime_decoded_filename"}{$value}{}}}{\^<(nfeProc |cteProc |CompNfse)}{true}{false}}
     condition = ${if eq {${run{/usr/local/bin/spfbl white add $acl_c_spfblticket}{$runrc}{$runrc}}}{0}{true}{false}}
     set acl_c_whitelisted = true
     set acl_c_freeze = false
-  accept
-    condition = $acl_c_whitelisted
 
 
-  # Check HTML links
+  # Check HTML href set
   warn
     set acl_c_mime_decoded_filename = null
   warn
     condition = ${if eq{$mime_content_type}{text/html}{true}{false}}
     set acl_c_mime_decoded_filename = $mime_decoded_filename
   warn
+    condition = ${if eq{$mime_content_type}{text/plain}{true}{false}}
+    condition = ${if < {$mime_content_size}{1m}{true}{false}}
+    condition = ${if eq {${run{/usr/bin/txt2html --outfile "$mime_decoded_filename.html" "$mime_decoded_filename"}{$runrc}{$runrc}}}{0}{true}{false}}
+    set acl_c_mime_decoded_filename = $mime_decoded_filename.html
+  warn
     condition = ${if eq{$mime_content_type}{application/pdf}{true}{false}}
-    condition = ${if eq {${run{/usr/bin/pdftohtml -i -noframes $mime_decoded_filename $mime_decoded_filename.html}{$runrc}{$runrc}}}{0}{true}{false}}
+    condition = ${if < {$mime_content_size}{1m}{true}{false}}
+    condition = ${if eq {${run{/usr/bin/pdftohtml -i -noframes "$mime_decoded_filename" "$mime_decoded_filename.html"}{$runrc}{$runrc}}}{0}{true}{false}}
     set acl_c_mime_decoded_filename = $mime_decoded_filename.html
   accept
     condition = ${if eq{$acl_c_mime_decoded_filename}{null}{true}{false}}
   warn
+    condition = $acl_c_body_check
+    set acl_c_body_check = ${if eq{$mime_content_type}{text/html}{false}{true}}
+    set acl_c_body_file = $acl_c_mime_decoded_filename
+{$acl_c_mime_decoded_filename}}
+  warn
     set acl_c_hreflist = ${perl{geturldomainlist}}
-    condition = ${if eq {${run{/usr/local/bin/spfbl link $acl_c_spfblticket "$acl_c_hreflist"}{$runrc}{$runrc}}}{1}{true}{false}}
-  deny
-    condition = ${if eq {$runrc}{1}{true}{false}}
-    condition = ${if match {$value}{^BLOCKED https?://}{true}{false}}
-    message = 5.7.1 SPFBL $value
+    condition = ${if eq {${run{/usr/local/bin/spfbl link "$acl_c_spfblticketset" "$acl_c_hreflist"}{$runrc}{$runrc}}}{1}{true}{false}}
     log_message = SPFBL check blocklinked.
-  deny
-    condition = ${if eq {$runrc}{1}{true}{false}}
-    message = 5.7.1 SPFBL this message has a blocked link. See http://spfbl.net/en/feedback
-    log_message = SPFBL check blocklinked.
+    set acl_c_blocklinked = true
   warn
     condition = ${if eq {$runrc}{5}{true}{false}}
     log_message = SPFBL check blacklinked.
@@ -586,7 +592,6 @@ acl_check_mime:
 
 acl_check_data:
 
-
   # Deny unless the address list headers are syntactically correct.
   #
   # If you enable this, you might reject legitimate mail.
@@ -607,13 +612,16 @@ acl_check_data:
     !verify = header_sender
   .endif
 
+
   # Complain message if sent to abuse account.
-  # Change abuse@spfbl.net to your abuse account.
   discard
-    condition = ${if eq {${address:$h_To:}}{abuse@spfbl.net}{true}{false}}
+    condition = ${if eq {${lc:${address:$h_To:}}}{abuse@spfbl.net}{true}{false}}
     condition = ${if eq {${address:$h_From:}}{}{false}{true}}
+    condition = ${if eq {${address:$h_From:}}{admin@spfbl.net}{false}{true}}
     condition = ${if eq {$h_In-Reply-To:}{}{false}{true}}
     condition = ${run{/usr/local/bin/spfbl abuse "In-Reply-To:$h_In-Reply-To:" "From:${address:$h_From:}"}{true}{false}}
+    log_message = SPFBL abuse complain.
+
 
   # Accept messages from same network.
   warn
@@ -624,17 +632,27 @@ acl_check_data:
 
 
   # Deny if From or Reply-To is blocked in SPFBL.
-  deny
-    condition = ${if def:acl_c_spfblticket {true}{false}}
+  warn
+    condition = ${if def:acl_c_spfblticketset {true}{false}}
     condition = ${if eq {${run{/usr/local/bin/spfbl header \
-                               "$acl_c_spfblticketset" \
+                               '$acl_c_spfblticketset' \
                                'From:${address:$h_From:}' \
                                'Reply-To:${address:$h_Reply-To:}' \
                                'Message-ID:$h_Message-ID:' \
+                               'Date:$h_Date:' \
                                'Subject:$h_Subject:' \
                                'List-Unsubscribe:${tr{$h_List-Unsubscribe:}{\n}{ }}'\
                           }{$runrc}{$runrc}}}{1}{true}{false}}
-    message = 5.7.1 SPFBL from, reply-to or list-unsubscribe blocked on this server. See http://spfbl.net/en/feedback
+  deny
+    condition = ${if def:acl_c_spfblticketset {true}{false}}
+    condition = ${if eq {$runrc}{1}{true}{false}}
+    condition = ${if match {$value}{^BLOCKED https?://}{true}{false}}
+    message = 5.7.1 SPFBL $value
+    log_message = SPFBL check blocked.
+  deny
+    condition = ${if def:acl_c_spfblticketset {true}{false}}
+    condition = ${if eq {$runrc}{1}{true}{false}}
+    message = 5.7.1 SPFBL blocked by unwanted content. See http://spfbl.net/en/feedback
     log_message = SPFBL check blocked.
   deny
     condition = ${if def:acl_c_spfblticketset {true}{false}}
@@ -661,6 +679,18 @@ acl_check_data:
     set acl_c_freeze = false
 
 
+  # Accept messages from admin.
+  accept
+    condition = ${if def:acl_c_spfblticketset {$acl_c_whitelisted}{true}}
+    condition = ${if eq {${address:$h_From:}}{admin@spfbl.net}{true}{false}}
+
+
+  # Accept messages to abuse.
+  accept
+    condition = ${if eq {${lc:${address:$h_To:}}}{abuse@spfbl.net}{true}{false}}
+    log_message = SPFBL abuse complain.
+
+
   # Deny if the message contains malware. Before enabling this check, you
   # must install a virus scanner and set the av_scanner option in the
   # main configuration.
@@ -685,6 +715,15 @@ acl_check_data:
     malware = *
     message = this message was detected as possible malware.
     log_message = malware.
+
+
+  # Load body from HOLD messages at SPFBL.
+  warn
+    condition = $acl_c_freeze
+    condition = ${if def:acl_c_spfblticketset {true}{false}}
+    condition = ${if def:acl_c_body_file {true}{false}}
+    condition = ${run{/usr/local/bin/spfbl body "$acl_c_spfblticketset" "$acl_c_body_file" "text/html"}{true}{false}}
+    log_message = SPFBL body loaded
 
 
   # Add headers to a message if it is judged to be spam. Before enabling this,
@@ -719,6 +758,15 @@ acl_check_data:
 
 
   # accept otherwise
+  warn
+    authenticated = *
+    condition = ${if eq {$h_In-Reply-To:}{}{false}{true}}
+    log_message = ${run{/usr/local/bin/spfbl white sender "In-Reply-To:$h_In-Reply-To:"}{SPFBL white sender}{SPFBL $value}}.
+  warn
+    authenticated = *
+    condition = ${if eq {$h_In-Reply-To:}{}{true}{false}}
+    condition = ${if eq {${address:$h_To:}}{}{false}{true}}
+    log_message = ${run{/usr/local/bin/spfbl white sender "${address:$h_To:}"}{SPFBL white sender}{SPFBL $value}}.
   accept
     authenticated = *
   accept
@@ -746,6 +794,10 @@ apt-get install gcc make
 cpan URI
 cpan HTML::TreeBuilder
 cpan Email::Valid
+cpan Set::Scalar;
+cpan LWP::UserAgent;
+cpan HTTP::Request;
+cpan Data::Validate::URI;
 ```
 
 Certifique-se de que o arquivo /etc/exim4/conf.d/main/01_exim4-config_listmacrosdefs contenha a seguinte entrada:
