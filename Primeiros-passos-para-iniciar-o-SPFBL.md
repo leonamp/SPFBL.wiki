@@ -9,6 +9,7 @@ echo "deb-src http://ppa.launchpad.net/webupd8team/java/ubuntu trusty main" | te
 apt-key adv --keyserver keyserver.ubuntu.com --recv-keys EEA14886
 apt-get update
 apt-get install oracle-java8-installer
+sudo apt-get install oracle-java8-set-default
 ```
 
 ### Instalação
