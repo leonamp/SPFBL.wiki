@@ -3,8 +3,13 @@
 Qualquer sistema operacional que suporte JVM 8 e que tenha pelo menos 4GB de memória física com 1GB de memória virtual.
 
 Para instalar o Java 8 pelo repositório do Debian, basta seguir este tutorial:
-
-<http://www.edivaldobrito.com.br/como-instalar-o-oracle-java-8-em-debian-via-repositorio/>
+```
+echo "deb http://ppa.launchpad.net/webupd8team/java/ubuntu trusty main" | tee /etc/apt/sources.list.d/webupd8team-java.list
+echo "deb-src http://ppa.launchpad.net/webupd8team/java/ubuntu trusty main" | tee -a /etc/apt/sources.list.d/webupd8team-java.list
+apt-key adv --keyserver keyserver.ubuntu.com --recv-keys EEA14886
+apt-get update
+apt-get install oracle-java8-installer
+```
 
 ### Instalação
 
