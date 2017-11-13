@@ -2,6 +2,10 @@
 
 Qualquer sistema operacional que suporte JVM 8 e que tenha pelo menos 4GB de memória física com 1GB de memória virtual.
 
+Para instalar o Java 8 pelo repositório do Debian, basta seguir este tutorial:
+
+<http://www.edivaldobrito.com.br/como-instalar-o-oracle-java-8-em-debian-via-repositorio/>
+
 ### Instalação
 
 Para instalar o serviço, basta copiar os arquivos "./dist/SPFBL.jar" e "./run/spfbl.conf" do projeto em "/opt/spfbl/".
