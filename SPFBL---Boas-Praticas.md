@@ -26,5 +26,6 @@ O tempo maior entre os comandos é uma forma de evitar sobreposições de comand
 Desative o STORE automático, notamos que em alguns casos o sistema pode ficar lento quando essa função está ativa em espaços de tempo muito curto ou se executado durante um período em que muitos processos são executados. O STORE automático irá executar o STORE a cada X tempo programado,iniciando em X tempo após a inicialização do serviço. Esse é um cuidado a ser tomado, pois a depender de sua configuração, o STORE pode ocorrer durante um horário de pico, causando um aumento de CPU e timeout nas consultas.
 
 Em seu spfbl.conf defina o valor abaixo para desativar a função.
+
     cache_time_store=0
 
