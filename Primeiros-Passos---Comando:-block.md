@@ -11,6 +11,11 @@ As opções de bloqueio são:
 user:~# spfbl.sh block show
 EMPTY
 ```
+Se você administra um servidor e definiu usuários postmaster@domain.tld para seus clientes, use o comando abaixo para listar a lista desses usuários:
+```
+user:~# spfbl.sh block show all
+EMPTY
+```
 
 ##### Para adicionar um bloqueio arbitrário:
 ```
