@@ -5,6 +5,11 @@ Para visualizar a lista branca:
 user:~# spfbl.sh white show
 EMPTY
 ```
+Se você administra um servidor e definiu usuários postmaster@domain.tld para seus clientes, use o comando abaixo para listar a lista desses usuários:
+```
+user:~# spfbl.sh white show all
+EMPTY
+```
 
 Para adicionar um remetente:
 ```
