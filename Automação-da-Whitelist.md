@@ -42,7 +42,8 @@ ARQUIVO /var/spool/exim/autoWH
 echo "Args recebidos: \$1 = $1" >> /var/spool/exim/log-transport.log
 # Magica:
 #/var/spool/exim/spfbl.sh white sender $1 >/dev/null 2>&1
-echo "WHITE SENDER $1" | nc IP-DO-SEU-POOL-SPFBL 9877
+#echo "WHITE SENDER $1" | nc IP-DO-SEU-POOL-SPFBL 9877
+/usr/local/bin/spfbl white sender $1
 ####
 ```
 Lembre-se de substituir 'IP-DO-SEU-POOL-SPFBL' pelo seu pool de SPFBL. No caso do matrix defense, seria 'matrix.spfbl.net'.
