@@ -11,7 +11,7 @@ echo "deb-src http://ppa.launchpad.net/webupd8team/java/ubuntu trusty main" | te
 apt-key adv --keyserver keyserver.ubuntu.com --recv-keys EEA14886
 apt-get update
 apt-get install oracle-java8-installer
-sudo apt-get install oracle-java8-set-default
+apt-get install oracle-java8-set-default
 ```
 
 Para instalar o serviço, basta copiar os arquivos "./dist/SPFBL.jar" e "./run/spfbl.conf" do projeto em "/opt/spfbl/".
@@ -36,7 +36,7 @@ user:~# /etc/init.d/spfbl-init.sh start
 
 Caso seja necessário iniciar o serviço com permissões especiais, utilize o "sudo" para rodar estes comandos. 
 
-O serviço necessita da JVM versão 6 instalada, ou superior, para funcionar corretamente.
+O serviço necessita da JVM versão 8 instalada, ou superior, para funcionar corretamente.
 
 Nós disponibilizamos aqui uma lista de bloqueios atualizada pela rede SPFBL via P2P para um inicio de instalação:
 
