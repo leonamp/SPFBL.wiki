@@ -20,7 +20,10 @@ Copie também e as pastas "./lib", "./data/" e "./web/" do projeto em "/opt/spfb
 
 Crie a pasta "/var/log/spfbl", se esta não existir, com permissões de leitura e escrita para o usuário que rodará o serviço.
 
-O script client "./client/spfbl.sh" deve ser copiado na pasta "/usr/local/bin/" com permissão de execução.
+O script client "./client/spfbl.sh" deve ser copiado na pasta "/usr/local/bin/" com permissão de execução. O script spfbl.sh necessita do nmap, então instale o nmap se necessário:
+```
+sudo apt-get install nmap
+```
 
 Copie o arquivo "./run/spfbl-init.sh" na pasta "/etc/init.d/".
 
