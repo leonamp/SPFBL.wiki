@@ -57,6 +57,7 @@ Se a configuração do Exim for feita for cPanel, basta seguir na guia "Advanced
     log_message = SPFBL check flag.
     condition = ${if eq {$acl_c_spfreceived}{16}{true}{false}}
     add_header = X-Spam-Status: Yes
+    add_header = Received-SPFBL: $acl_c_spfbl
   warn
     condition = ${if eq {$acl_c_spfreceived}{16}{false}{true}}
     add_header = X-Spam-Status: No
