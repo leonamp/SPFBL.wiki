@@ -15,7 +15,7 @@ Para utilizar o serviço SPFBL pelo Postfix a antes da versão 3, basta adiciona
 
 <pre><code>
 policy-spfbl  unix  -       n       n       -       -       spawn
-   user=nobody argv=/opt/spfbl/client/spfblpostfix.pl
+   user=nobody argv=/usr/bin/perl /opt/spfbl/client/spfblpostfix.pl
 </pre>
 
 Depois disto, adicione a seguinte linha na seção "smtpd_recipient_restrictions" do arquivo main.cf:
