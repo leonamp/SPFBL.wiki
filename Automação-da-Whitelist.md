@@ -35,7 +35,7 @@ whlist:
   driver  = pipe
   command = /var/spool/exim/autoWH $local_part@$domain 
   return_fail_output = true
-  ignore_status = true #Evita o envio de alertas aos clientes quando o SPFBL está offline
+  ignore_status = true #Evita o envio de e-mails aos clientes quando o SPFBL está offline
 
 ARQUIVO /var/spool/exim/autoWH
 #!/bin/sh
