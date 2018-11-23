@@ -35,7 +35,8 @@ whlist:
   driver  = pipe
   command = /var/spool/exim/autoWH $local_part@$domain 
   return_fail_output = true
-  ignore_status = true #Evita o envio de e-mails aos clientes quando o SPFBL está offline
+  ignore_status = true 
+  #A opção "ignore_status" evita o envio de e-mails para todos os clientes do servidor quando o SPFBL está offline. Autor: Jefferson André Voigt
 
 ARQUIVO /var/spool/exim/autoWH
 #!/bin/sh
