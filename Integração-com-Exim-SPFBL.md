@@ -784,11 +784,11 @@ acl_check_data:
 
 ```
 
-A função "geturldomainlist" pode ser obtida dentro do arquivo "./run/exim.pl" deste projeto:
+A função "geturldomainlist" pode ser obtida dentro do arquivo "./client/uribl.pl" deste projeto:
 
-https://github.com/leonamp/SPFBL/blob/master/run/exim.pl
+https://github.com/leonamp/SPFBL/blob/master/client/uribl.pl
 
-Basta copiar este arquivo na pasta /etc/exim/ e instalar o Perl e todas as dependências deste script:
+Basta copiar este arquivo como /etc/exim4/exim.pl e instalar o Perl e todas as dependências deste script:
 ```
 apt-get install gcc make
 cpan URI
