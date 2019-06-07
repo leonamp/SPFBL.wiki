@@ -565,7 +565,7 @@ acl_check_mime:
     set acl_c_body_file = $acl_c_mime_decoded_filename
 {$acl_c_mime_decoded_filename}}
   warn
-    set acl_c_hreflist = ${perl{geturldomainlist}}
+    set acl_c_hreflist = ${perl{getListHREF}}
     condition = ${if eq {${run{/usr/local/bin/spfbl link "$acl_c_spfblticketset" "$acl_c_hreflist"}{$runrc}{$runrc}}}{1}{true}{false}}
     log_message = SPFBL check blocklinked.
     set acl_c_blocklinked = true
@@ -784,7 +784,7 @@ acl_check_data:
 
 ```
 
-A função "geturldomainlist" pode ser obtida dentro do arquivo "./client/uribl.pl" deste projeto:
+A função "getListHREF" pode ser obtida dentro do arquivo "./client/uribl.pl" deste projeto:
 
 https://github.com/leonamp/SPFBL/blob/master/client/uribl.pl
 
