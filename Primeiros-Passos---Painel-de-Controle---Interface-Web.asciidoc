@@ -4,7 +4,7 @@ ANTES DE COMEÇARMOS, VERIFIQUE O SEU ARQUIVO SPFBL.SH em cada servidor, no inic
 1) Verifique o preenchimento dos endereços de email e url no arquivo spfbl.conf 
 (/opt/spfbl/spfbl.conf):
 
-`````` hostname=
+``` hostname=
  http_port=
  admin_email=
  smtp_auth=true
@@ -15,7 +15,7 @@ ANTES DE COMEÇARMOS, VERIFIQUE O SEU ARQUIVO SPFBL.SH em cada servidor, no inic
  smtp_password=
  recaptcha_key_site=
  recaptcha_key_secret=
-````
+```
 
 
 2) Libere o acesso web via linha de comando (ssh):
