@@ -1,3 +1,5 @@
+ANTES DE COMEÇARMOS, VERIFIQUE O SEU ARQUIVO SPFBL.SH em cada servidor, no inicio do arquivo há uma variável que informa ao script a qual servidor se conectar, por padrão ele irá se conectar ao "matrix.spfbl.net" e se você está criando seu pool local irá querer usar seu servidor.
+
 ## Configuração
 1) Verifique o preenchimento dos endereços de email e url no arquivo spfbl.conf 
 (/opt/spfbl/spfbl.conf):
