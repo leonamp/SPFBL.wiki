@@ -24,7 +24,6 @@ acl_check_mail:
     set acl_c_whitelisted = false
     set acl_c_spamflag = false
     set acl_c_freeze = false
-    set acl_c_reject = false
     set acl_c_blocklinked = false
 
 
