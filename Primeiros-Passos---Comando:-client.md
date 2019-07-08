@@ -1,6 +1,6 @@
 Você deve criar os hosts que efetuarão a consulta no serviço SPFBL
 
-Os tipos de consulta são: DNSBL | SPFBL | ALL
+Os tipos de consulta são: DNSBL | SPFBL | ADMIN
 
 ##### Atenção:
 
