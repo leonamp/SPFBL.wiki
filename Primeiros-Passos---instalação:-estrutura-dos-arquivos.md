@@ -1,11 +1,4 @@
-Debian 10
 
-```
-apt-get install default-jre
-apt-get install ncat
-apt-get install netcat
-```
-_Por: Fábio Lombardi Barbeta_
 
 #### Pastas:
 ```
