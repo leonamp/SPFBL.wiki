@@ -1,7 +1,16 @@
-1. Instalar GIT
+1. Instalar GIT e NC
 > ```
 > apt-get install git
+> apt-get install ncat
+> apt-get install netcat
 > ```
+
+Debian 10 - Instalar JRE
+> ```
+> apt-get install default-jre
+>```
+>_Por: Fábio Lombardi Barbeta_
+
 2. Baixar SPFBL
 > ```
 > git clone https://github.com/leonamp/SPFBL.git
