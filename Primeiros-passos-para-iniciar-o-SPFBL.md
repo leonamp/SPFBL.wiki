@@ -4,7 +4,7 @@ Qualquer sistema operacional que suporte JVM 8 e que tenha pelo menos 4GB de mem
 
 ### Instalação
 
-Para instalar o Java 8 pelo repositório do Debian, basta seguir esta sequência de comandos:
+Para Debian inferior ao 10, instalar o Java 8 usando a seguinte sequência de comandos:
 ```
 echo "deb http://ppa.launchpad.net/webupd8team/java/ubuntu trusty main" | tee /etc/apt/sources.list.d/webupd8team-java.list
 echo "deb-src http://ppa.launchpad.net/webupd8team/java/ubuntu trusty main" | tee -a /etc/apt/sources.list.d/webupd8team-java.list
@@ -14,11 +14,10 @@ apt-get install oracle-java8-installer
 apt-get install oracle-java8-set-default
 ```
 
-Debian 10 - Instalar JRE
-> ```
-> apt-get install default-jre
->```
->_Por: Fábio Lombardi Barbeta_
+Para Debian 10 ou superior, instalar o Java 10 usando a seguinte sequência de comandos:
+```
+apt-get install default-jre
+```
 
 Para instalar o serviço, basta copiar os arquivos "./dist/SPFBL.jar" e "./run/spfbl.conf" do projeto em "/opt/spfbl/".
 
