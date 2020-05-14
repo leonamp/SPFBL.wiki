@@ -14,6 +14,12 @@ apt-get install oracle-java8-installer
 apt-get install oracle-java8-set-default
 ```
 
+Debian 10 - Instalar JRE
+> ```
+> apt-get install default-jre
+>```
+>_Por: Fábio Lombardi Barbeta_
+
 Para instalar o serviço, basta copiar os arquivos "./dist/SPFBL.jar" e "./run/spfbl.conf" do projeto em "/opt/spfbl/".
 
 Copie também e as pastas "./lib", "./data/" e "./web/" do projeto em "/opt/spfbl/".
