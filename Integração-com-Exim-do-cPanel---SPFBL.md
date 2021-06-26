@@ -28,7 +28,7 @@ Se a configuração do Exim for feita for cPanel, basta seguir na guia "Advanced
     message = 4.7.2 SPFBL LISTED $acl_c_spfblticket
     log_message = SPFBL check listed.
     condition = ${if eq {$acl_c_spfreceived}{8}{true}{false}}
-    condition = ${if match {$acl_c_spfblticket}{^http://}{true}{false}}
+    condition = ${if match {$acl_c_spfblticket}{^https?://}{true}{false}}
   defer
     message = 4.7.2 SPFBL you are temporarily blocked on this server. See http://spfbl.net/en/feedback
     log_message = SPFBL check listed.
