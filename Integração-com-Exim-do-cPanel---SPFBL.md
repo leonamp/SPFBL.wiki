@@ -17,11 +17,11 @@ Se a configuração do Exim for feita for cPanel, basta seguir na guia "Advanced
     log_message = SPFBL check unknown.
     condition = ${if eq {$acl_c_spfreceived}{7}{true}{false}}
   deny
-    message = 5.7.1 SPFBL sender has non-existent internet domain. See http://spfbl.net/en/feedback
+    message = 5.7.1 SPFBL sender has non-existent internet domain. See https://spfbl.net/en/feedback
     log_message = SPFBL check nxdomain.
     condition = ${if eq {$acl_c_spfreceived}{13}{true}{false}}
   deny
-    message = 5.7.1 SPFBL IP or sender is invalid. See http://spfbl.net/en/feedback
+    message = 5.7.1 SPFBL IP or sender is invalid. See https://spfbl.net/en/feedback
     log_message = SPFBL check invalid.
     condition = ${if eq {$acl_c_spfreceived}{14}{true}{false}}
   defer
@@ -30,23 +30,23 @@ Se a configuração do Exim for feita for cPanel, basta seguir na guia "Advanced
     condition = ${if eq {$acl_c_spfreceived}{8}{true}{false}}
     condition = ${if match {$acl_c_spfblticket}{^https?://}{true}{false}}
   defer
-    message = 4.7.2 SPFBL you are temporarily blocked on this server. See http://spfbl.net/en/feedback
+    message = 4.7.2 SPFBL you are temporarily blocked on this server. See https://spfbl.net/en/feedback
     log_message = SPFBL check listed.
     condition = ${if eq {$acl_c_spfreceived}{8}{true}{false}}
   deny
     message = 5.7.1 SPFBL BLOCKED $acl_c_spfblticket
     log_message = SPFBL check blocked.
     condition = ${if eq {$acl_c_spfreceived}{10}{true}{false}}
-    condition = ${if match {$acl_c_spfblticket}{^http://}{true}{false}}
+    condition = ${if match {$acl_c_spfblticket}{^https?://}{true}{false}}
   deny
-    message = 5.7.1 SPFBL you are permanently blocked on this server. See http://spfbl.net/en/feedback
+    message = 5.7.1 SPFBL you are permanently blocked on this server. See https://spfbl.net/en/feedback
     log_message = SPFBL check blocked.
     condition = ${if eq {$acl_c_spfreceived}{10}{true}{false}}
   discard
     log_message = SPFBL check spamtrap.
     condition = ${if eq {$acl_c_spfreceived}{11}{true}{false}}
   defer
-    message = 4.7.1 SPFBL you are greylisted on this server. See http://spfbl.net/en/feedback
+    message = 4.7.1 SPFBL you are greylisted on this server. See https://spfbl.net/en/feedback
     log_message = SPFBL check greylisting.
     condition = ${if eq {$acl_c_spfreceived}{12}{true}{false}}
   defer
@@ -63,7 +63,7 @@ Se a configuração do Exim for feita for cPanel, basta seguir na guia "Advanced
     add_header = X-Spam-Status: No
     add_header = Received-SPFBL: $acl_c_spfbl
   warn
-    set acl_c_spfblticket = ${sg{$acl_c_spfblticket}{http://.+/([0-9a-zA-Z_-]+)\\n}{\$1}}
+    set acl_c_spfblticket = ${sg{$acl_c_spfblticket}{https?://.+/([0-9a-zA-Z_-]+)\\n}{\$1}}
   accept
     condition = ${if eq {$acl_c_spfreceived}{17}{true}{false}}
 ```
