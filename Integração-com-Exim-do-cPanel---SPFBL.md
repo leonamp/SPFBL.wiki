@@ -4,10 +4,6 @@ Se a configuração do Exim for feita for cPanel, basta seguir na guia "Advanced
     condition = ${if eq {$received_port}{25}{false}{true}}
   accept
     authenticated = *
-  drop
-    message = ${run{/usr/local/bin/spfbl.sh abuse $sender_host_address}{5.7.1 SPFBL relay not permitted}{relay not permitted}}
-    log_message = SPFBL relay not permitted.
-    !domains = +local_domains : +relay_to_domains : ${if exists{CONFDIR/hubbed_hosts}{partial-lsearch;CONFDIR/hubbed_hosts}fail}
   warn
     set acl_c_spfbl = ${run{/usr/local/bin/spfbl.sh query "$sender_host_address" "$sender_address" "$sender_helo_name" "$local_part@$domain"}{ERROR}{$value}}
     set acl_c_spfreceived = $runrc
