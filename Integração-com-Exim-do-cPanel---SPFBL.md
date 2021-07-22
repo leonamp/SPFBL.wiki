@@ -1,7 +1,7 @@
 Se a configuração do Exim for feita for cPanel, basta seguir na guia "Advanced Editor", e ativar a opção "custom_begin_rbl" com o seguinte código:
 ```
   accept
-    condition = ${if eq {$received_port}{25}{true}{false}}
+    condition = ${if eq {$received_port}{25}{false}{true}}
   accept
     authenticated = *
   drop
