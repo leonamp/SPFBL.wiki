@@ -21,7 +21,7 @@ Para Debian 10 ou superior, instalar a última versão do JVM usando a seguinte 
 apt-get install default-jre
 ```
 
-Para instalar o serviço, basta copiar os arquivos "./dist/SPFBL.jar" e "./run/spfbl.conf" do sistema em "/opt/spfbl/".
+Para instalar o serviço, basta copiar os arquivos "./dist/SPFBL.jar" e "./run/spfbl.conf" dentro da pasta do sistema em "/opt/spfbl/".
 
 Copie também e as pastas "./lib/", "./data/", "./web/" e "./template/" dentro da pasta do sistema em "/opt/spfbl/".
 
