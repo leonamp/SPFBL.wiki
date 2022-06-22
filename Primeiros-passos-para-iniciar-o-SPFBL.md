@@ -47,7 +47,7 @@ user:~# update-rc.d spfbl-init.sh defaults
 user:~# /etc/init.d/spfbl-init.sh start
 ```
 
-Para saber se o serviço está respondendo, rode o seguinte comando e veja se o sistema retorna:
+Para saber se o serviço está respondendo, rode o seguinte comando e veja se o sistema retorna a versão correta:
 ```
 user:~# spfbl version
 SPFBL-3.0.0
