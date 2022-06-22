@@ -1,29 +1,31 @@
 ### Requisitos mínimos
 
-Qualquer sistema operacional que suporte JVM 8 e que tenha pelo menos 4GB de memória física com 1GB de memória virtual. Recomendamos também que você entre no nosso grupo de discussão no Telegram para facilitar a comunicação entre administradores da rede SPFBL:
+Qualquer sistema operacional que suporte JVM 11 e que tenha pelo menos 4GB de memória física com 1GB de memória virtual. Recomendamos também que você entre no nosso grupo de discussão no Telegram para facilitar a comunicação entre administradores da rede SPFBL:
 
 https://t.me/joinchat/OVmFzhCawB5iYjk5
 
 ### Instalação
 
-Para Debian inferior ao 10, instalar o Java 8 usando a seguinte sequência de comandos:
+Para Debian inferior ao 10, instalar o Java 17 usando a seguinte sequência de comandos:
 ```
-echo "deb http://ppa.launchpad.net/webupd8team/java/ubuntu trusty main" | tee /etc/apt/sources.list.d/webupd8team-java.list
-echo "deb-src http://ppa.launchpad.net/webupd8team/java/ubuntu trusty main" | tee -a /etc/apt/sources.list.d/webupd8team-java.list
-apt-key adv --keyserver keyserver.ubuntu.com --recv-keys EEA14886
-apt-get update
-apt-get install oracle-java8-installer
-apt-get install oracle-java8-set-default
+cd /opt/
+wget https://download.java.net/java/GA/jdk17.0.2/dfd4a8d0985749f896bed50d7138ee7f/8/GPL/openjdk-17.0.2_linux-x64_bin.tar.gz
+tar -zxf openjdk-17.0.2_linux-x64_bin.tar.gz -C /usr/lib/jvm/
+update-alternatives --install /usr/bin/java java /usr/lib/jvm/jdk-17.0.2/bin/java 100
+update-alternatives --config java
+java -version
 ```
 
-Para Debian 10 ou superior, instalar o Java 10 usando a seguinte sequência de comandos:
+Para Debian 10 ou superior, instalar a última versão do JVM usando a seguinte sequência de comandos:
 ```
 apt-get install default-jre
 ```
 
-Para instalar o serviço, basta copiar os arquivos "./dist/SPFBL.jar" e "./run/spfbl.conf" do projeto em "/opt/spfbl/".
+Para instalar o serviço, basta copiar os arquivos "./dist/SPFBL.jar" e "./run/spfbl.conf" do sistema em "/opt/spfbl/".
 
-Copie também e as pastas "./lib", "./data/" e "./web/" do projeto em "/opt/spfbl/".
+Copie também e as pastas "./lib/", "./data/", "./web/" e "./template/" dentro da pasta do sistema em "/opt/spfbl/".
+
+Crie a pasta "/opt/spfbl/history/" para armazenamento do banco de dados de históricos de consultas.
 
 Crie a pasta "/var/log/spfbl", se esta não existir, com permissões de leitura e escrita para o usuário que rodará o serviço.
 
@@ -45,15 +47,22 @@ user:~# update-rc.d spfbl-init.sh defaults
 user:~# /etc/init.d/spfbl-init.sh start
 ```
 
+Para saber se o serviço está respondendo, rode o seguinte comando e veja se o sistema retorna:
+```
+user:~# spfbl version
+SPFBL-3.0.0
+Client: 127.0.0.1
+```
+
 Caso seja necessário iniciar o serviço com permissões especiais, utilize o "sudo" para rodar estes comandos. 
 
-O serviço necessita da JVM versão 8 instalada, ou superior, para funcionar corretamente.
+O serviço necessita da JVM versão 11 instalada, ou superior, para funcionar corretamente.
 
 Nós disponibilizamos aqui uma lista de bloqueios atualizada pela rede SPFBL via P2P para um inicio de instalação:
 
 <https://github.com/leonamp/SPFBL/raw/master/doc/block.zip>
 
-Esta lista de bloqueios pode ser usada por conta e risco do novo administrador do serviço SPFBL, sendo que este administrdaor deve inserir a lista no SPFBL através de script próprio, onde cada linha do arquivo deve rodar este comando:
+Esta lista de bloqueios pode ser usada por conta e risco do novo administrador do serviço SPFBL, sendo que este administrador deve inserir a lista no SPFBL através de script próprio, onde cada linha do arquivo deve rodar este comando:
 
 ```
 spfbl.sh superblock "<line>"
@@ -101,6 +110,6 @@ user:~# dpkg-reconfigure --frontend noninteractive tzdata
 
 ### Configurar NTP.br
 
-Para que o TOTP funciona adequadamente no Brasil, será necesário manter o relógio do serviço sempre sincronizado com a hora oficial brasileira. Basta seguir as orientações do NTP.br para atingir esse objetivo:
+Para que o TOTP funciona adequadamente no Brasil, será necessário manter o relógio do serviço sempre sincronizado com a hora oficial brasileira. Basta seguir as orientações do NTP.br para atingir esse objetivo:
 
 <https://ntp.br/guia-linux-avancado.php>
