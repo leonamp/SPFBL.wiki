@@ -65,7 +65,7 @@ Nós disponibilizamos aqui uma lista de bloqueios atualizada pela rede SPFBL via
 Esta lista de bloqueios pode ser usada por conta e risco do novo administrador do serviço SPFBL, sendo que este administrador deve inserir a lista no SPFBL através de script próprio, onde cada linha do arquivo deve rodar este comando:
 
 ```
-spfbl.sh superblock "<line>"
+spfbl.sh superblock add "<line>"
 ```
 Atenção! Utilize aspas para delimitar cada registro pois alguns destes utilizam caracteres especiais do Bash.
 
