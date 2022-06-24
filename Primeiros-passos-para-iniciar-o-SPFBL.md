@@ -101,11 +101,16 @@ Este padrão será assumido para todos os usuários na qual não for possível o
 
 ### Alterando o timezone
 
-Para alterar o timezone para São Paulo, basta seguir estes passos:
+Para alterar o timezone do host para São Paulo, basta seguir estes passos:
 ```
 user:~# sudo su
 user:~# echo "America/Sao_Paulo" > /etc/timezone
 user:~# dpkg-reconfigure --frontend noninteractive tzdata
+```
+
+Para alterar a timezone do usuário para São Paulo, basta rodar esse comando:
+```
+echo "USER SET <admin> TIMEZONE America/Sao_Paulo" | nc localhost 9875
 ```
 
 ### Configurar NTP.br
