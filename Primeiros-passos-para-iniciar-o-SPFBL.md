@@ -1,6 +1,6 @@
 ### Requisitos mínimos
 
-Qualquer sistema operacional que suporte JVM 11 e que tenha pelo menos 8GB de memória física com 1GB de memória virtual. Recomendamos também que você entre no nosso grupo de discussão no Telegram para facilitar a comunicação entre administradores da rede SPFBL:
+Qualquer sistema operacional que suporte JVM 11 e que tenha pelo menos 4GB de memória física com 1GB de memória virtual. Recomendamos também que você entre no nosso grupo de discussão no Telegram para facilitar a comunicação entre administradores da rede SPFBL:
 
 https://t.me/joinchat/OVmFzhCawB5iYjk5
 
