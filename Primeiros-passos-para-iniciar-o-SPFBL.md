@@ -39,6 +39,8 @@ Copie o arquivo "./run/spfbl-init.sh" na pasta "/etc/init.d/".
 
 Quando todos os arquivos e pastas estiverem copiados, configure o serviço editando o arquivo "/opt/spfbl/spfbl.conf".
 
+### Como configurar e iniciar o serviço SPFBL com init
+
 Após a configuração, rode o serviço utilizando os seguintes comandos:
 
 ```
@@ -46,6 +48,22 @@ user:~# chmod 755 /etc/init.d/spfbl-init.sh
 user:~# update-rc.d spfbl-init.sh defaults
 user:~# /etc/init.d/spfbl-init.sh start
 ```
+
+### Como configurar e iniciar o serviço SPFBL com systemctl
+
+Copie o arquivo "./run/spfbl.service" na pasta "/etc/systemd/system/spfbl.service".
+
+Após a configuração, rode o serviço utilizando os seguintes comandos:
+
+```
+user:~# chmod 755 /etc/init.d/spfbl-init.sh
+user:~# systemctl daemon-reload
+user:~# systemctl enable spfbl
+user:~# systemctl stop spfbl
+user:~# systemctl start spfbl
+```
+
+### Como testar o serviço
 
 Para saber se o serviço está respondendo, rode o seguinte comando e veja se o sistema retorna a versão correta:
 ```
