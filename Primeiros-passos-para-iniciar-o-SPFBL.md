@@ -59,7 +59,6 @@ Após a configuração, rode o serviço utilizando os seguintes comandos:
 user:~# chmod 755 /etc/init.d/spfbl-init.sh
 user:~# systemctl daemon-reload
 user:~# systemctl enable spfbl
-user:~# systemctl stop spfbl
 user:~# systemctl start spfbl
 ```
 
@@ -87,11 +86,18 @@ spfbl.sh superblock add "<line>"
 ```
 Atenção! Utilize aspas para delimitar cada registro pois alguns destes utilizam caracteres especiais do Bash.
 
-### Como parar o serviço SPFBL
+### Como parar o serviço SPFBL com init
 
 Este este comando pode ser usado para interromper o SPFBL:
 ```
 user:~# /etc/init.d/spfbl-init.sh stop
+```
+
+### Como parar o serviço SPFBL com systemctl
+
+Este este comando pode ser usado para interromper o SPFBL:
+```
+user:~# systemctl stop spfbl
 ```
 
 ### Programar gravação de cache
