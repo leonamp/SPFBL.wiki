@@ -3,6 +3,7 @@ Se a configuração do Exim for feita for cPanel, basta seguir na guia "Advanced
   accept
     condition = ${if eq {$received_port}{25}{false}{true}}
   accept
+    condition = ${if eq {$interface_port}{25}{true}{false}}
     authenticated = *
   warn
     set acl_c_spfbl = ${run{/usr/local/bin/spfbl.sh query "$sender_host_address" "$sender_address" "$sender_helo_name" "$local_part@$domain"}{ERROR}{$value}}
